@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Festival del Totoposte y el Elote 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#inicio">Totoposte 2027</a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
+    <nav class="nav-links">
+      <a href="#que-es">Qué es</a>
+      <a href="#esencia">Esencia</a>
+      <a href="#participantes">Participantes</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#pre-registro">Pre-registro</a>
+      <a href="#fechas">Fechas</a>
+      <a href="#asistencia">Asistencia</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="nav-cta" href="#pre-registro">Pre-registrarme</a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Edición 2027</p>
+        <h1>Festival del Totoposte y el Elote</h1>
+        <p class="lede">[TEXTO: frase de identidad]</p>
+        <div class="hero-meta">
+          <span class="glass" id="edicion-nombre">[EDICIÓN]</span>
+          <span class="glass"><span id="fecha-inicio">[FECHA]</span> – <span id="fecha-fin">[FECHA]</span></span>
+          <span class="glass" id="sede">[SEDE]</span>
+        </div>
+        <a class="btn" href="#pre-registro">Pre-registrarme</a>
+        <p id="edition-status" hidden></p>
+      </div>
+    </section>
+
+    <section id="que-es" class="bone">
+      <div class="wrap center">
+        <p class="eyebrow">Qué es</p>
+        <h2>[TEXTO: título de origen]</h2>
+        <p class="muted">[TEXTO]</p>
+      </div>
+    </section>
+
+    <section id="esencia" class="dark">
+      <div class="wrap center">
+        <p class="eyebrow">Esencia</p>
+        <h2>[TEXTO: título de esencia]</h2>
+        <p class="lede">[TEXTO]</p>
+      </div>
+    </section>
+
+    <section id="participantes" class="bone">
+      <div class="wrap">
+        <div class="center">
+          <p class="eyebrow">Participantes</p>
+          <h2>[TEXTO: quiénes pueden participar]</h2>
+          <p class="muted">[TEXTO]</p>
+        </div>
+        <div id="categorias" class="grid-4" style="margin-top:28px"></div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="dark">
+      <div class="wrap">
+        <div class="center">
+          <p class="eyebrow">Cómo funciona</p>
+          <h2>[TEXTO: título del proceso]</h2>
+        </div>
+        <div class="grid-3" style="margin-top:28px">
+          <article class="card"><div class="icon">01</div><h3>[TEXTO: paso 1]</h3><p class="muted">[TEXTO]</p></article>
+          <article class="card"><div class="icon">02</div><h3>[TEXTO: paso 2]</h3><p class="muted">[TEXTO]</p></article>
+          <article class="card"><div class="icon">03</div><h3>[TEXTO: paso 3]</h3><p class="muted">[TEXTO]</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pre-registro" class="bone">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow">Pre-registro</p>
+          <h2>Pre-registro de expositores</h2>
+          <p class="muted">[TEXTO: explicación breve del pre-registro]</p>
+          <p id="aviso-convocatoria" class="notice">[TEXTO: aviso de convocatoria cerrada]</p>
+        </div>
+        <div class="card">
+          <form id="pre-form" class="form">
+            <label>Nombre completo
+              <input name="nombre" required minlength="3" autocomplete="name">
+            </label>
+            <div class="row">
+              <label>Correo
+                <input name="correo" type="email" required autocomplete="email">
+              </label>
+              <label>Teléfono
+                <input name="telefono" type="tel" required inputmode="tel" placeholder="10 dígitos">
+              </label>
+            </div>
+            <label>Nombre del negocio
+              <input name="negocio" required minlength="2">
+            </label>
+            <label>Municipio
+              <input name="municipio" required minlength="2">
+            </label>
+            <label>Categoría
+              <select name="categoria" id="categoria" required>
+                <option value="">[ELEGIR CATEGORÍA]</option>
+              </select>
+            </label>
+            <label>Descripción del producto
+              <textarea name="descripcion" required minlength="10"></textarea>
+            </label>
+            <label>Redes sociales
+              <input name="redes" placeholder="[TEXTO: opcional]">
+            </label>
+            <label>Observaciones
+              <textarea name="observaciones" placeholder="[TEXTO: opcional]"></textarea>
+            </label>
+            <label class="check">
+              <input name="privacidad" type="checkbox" required>
+              <span>[TEXTO: aceptación del aviso de privacidad]</span>
+            </label>
+            <button class="btn" type="submit">Enviar pre-registro</button>
+            <p id="form-status" hidden></p>
+          </form>
+          <div id="comprobante" hidden>
+            <p class="eyebrow">Solicitud recibida</p>
+            <p class="folio" id="folio"></p>
+            <p>Edición: <strong id="comprobante-edicion"></strong></p>
+            <p>Estado: <strong id="comprobante-estado"></strong></p>
+            <p>Fecha: <span id="comprobante-fecha"></span></p>
+            <p class="muted">[TEXTO: qué sigue después del folio]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fechas" class="dark">
+      <div class="wrap">
+        <p class="eyebrow">Fechas</p>
+        <h2>Edición 2027</h2>
+        <p class="lede">Inicio: <span id="fecha-inicio-2">[FECHA]</span> · Fin: <span id="fecha-fin-2">[FECHA]</span></p>
+        <p class="muted">[TEXTO: nota de fechas por anunciar]</p>
+        <article class="archive">
+          <span class="tag" id="archivo-estado">Convocatoria cerrada</span>
+          <h3>Archivo 2026</h3>
+          <p id="archivo-fechas">[FECHA]</p>
+          <p id="archivo-sede">[SEDE]</p>
+          <p>[TEXTO: memoria breve de la edición 2026]</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="asistencia" class="bone">
+      <div class="wrap center">
+        <p class="eyebrow">Asistencia</p>
+        <h2>[TEXTO: título para visitantes]</h2>
+        <p class="muted">[TEXTO]</p>
+      </div>
+    </section>
+
+    <section id="ubicacion" class="dark">
+      <div class="wrap center">
+        <p class="eyebrow">Ubicación</p>
+        <h2 id="sede-titulo">[SEDE]</h2>
+        <p class="lede">[TEXTO: cómo llegar]</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Festival del Totoposte y el Elote</strong>
+      <p>[TEXTO: pie de página]</p>
+      <p><a href="admin.html">Panel de solicitudes</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    const inicio = document.getElementById("fecha-inicio");
+    const fin = document.getElementById("fecha-fin");
+    const sede = document.getElementById("sede");
+    const mirror = new MutationObserver(() => {
+      document.getElementById("fecha-inicio-2").textContent = inicio.textContent;
+      document.getElementById("fecha-fin-2").textContent = fin.textContent;
+      document.getElementById("sede-titulo").textContent = sede.textContent;
+    });
+    [inicio, fin, sede].forEach((node) => mirror.observe(node, { childList: true }));
+  </script>
+</body>
+</html>

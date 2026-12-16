@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitudes · Totoposte 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html">Totoposte 2027</a>
+    <a class="nav-cta" href="index.html">Volver al sitio</a>
+  </header>
+
+  <main class="bone" style="padding-top:120px">
+    <div class="wrap">
+      <section id="login" class="card" style="max-width:460px">
+        <p class="eyebrow">Admin</p>
+        <h2>Entrar al panel</h2>
+        <p class="muted">[TEXTO: solo cuentas en admin_users]</p>
+        <form id="login-form" class="form">
+          <label>Correo
+            <input name="correo" type="email" required autocomplete="username">
+          </label>
+          <label>Contraseña
+            <input name="password" type="password" required autocomplete="current-password">
+          </label>
+          <button class="btn" type="submit">Entrar</button>
+          <p id="login-status" hidden></p>
+        </form>
+      </section>
+
+      <section id="panel" hidden>
+        <div class="admin-bar">
+          <div>
+            <p class="eyebrow">Solicitudes</p>
+            <h2>Edición actual</h2>
+          </div>
+          <button id="salir" class="btn" type="button">Salir</button>
+        </div>
+
+        <form id="edicion-form" class="card form" style="margin-bottom:20px">
+          <h3>Fechas y sede · <span id="edicion-actual">[EDICIÓN]</span></h3>
+          <div class="row">
+            <label>Fecha de inicio
+              <input name="fecha_inicio" type="date">
+            </label>
+            <label>Fecha de fin
+              <input name="fecha_fin" type="date">
+            </label>
+          </div>
+          <label>Sede
+            <input name="ubicacion" placeholder="[SEDE]">
+          </label>
+          <label class="check">
+            <input name="convocatoria" type="checkbox">
+            <span>Convocatoria abierta</span>
+          </label>
+          <button class="btn" type="submit">Guardar edición</button>
+          <p id="edicion-status" hidden></p>
+        </form>
+
+        <div id="filtros" class="filters"></div>
+        <p id="lista-status" hidden></p>
+        <div style="overflow:auto">
+          <table id="solicitudes">
+            <thead>
+              <tr>
+                <th>Folio</th>
+                <th>Nombre</th>
+                <th>Negocio</th>
+                <th>Categoría</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
