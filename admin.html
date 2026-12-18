@@ -9,80 +9,121 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <header class="nav">
-    <a class="brand" href="index.html">Totoposte 2027</a>
-    <a class="nav-cta" href="index.html">Volver al sitio</a>
-  </header>
+<body class="admin">
+  <section id="login" class="login-screen">
+    <div class="login-brand">
+      <p class="eyebrow">Panel interno</p>
+      <h1>2.° Festival del Totoposte y el Elote</h1>
+      <p>Aquí se cuidan las fechas, el resumen de cada día y las solicitudes de expositores.</p>
+    </div>
+    <form id="login-form" class="login-card form">
+      <h2>Entrar</h2>
+      <p class="muted">Solo cuentas autorizadas del festival.</p>
+      <label>Correo
+        <input name="correo" type="email" required autocomplete="username">
+      </label>
+      <label>Contraseña
+        <input name="password" type="password" required autocomplete="current-password">
+      </label>
+      <button class="btn" type="submit">Entrar al panel</button>
+      <p id="login-status" hidden></p>
+      <a href="index.html">Volver al sitio público</a>
+    </form>
+  </section>
 
-  <main class="bone" style="padding-top:120px">
-    <div class="wrap">
-      <section id="login" class="card" style="max-width:460px">
-        <p class="eyebrow">Admin</p>
-        <h2>Entrar al panel</h2>
-        <p class="muted">[TEXTO: solo cuentas en admin_users]</p>
-        <form id="login-form" class="form">
-          <label>Correo
-            <input name="correo" type="email" required autocomplete="username">
-          </label>
-          <label>Contraseña
-            <input name="password" type="password" required autocomplete="current-password">
-          </label>
-          <button class="btn" type="submit">Entrar</button>
-          <p id="login-status" hidden></p>
-        </form>
-      </section>
+  <section id="panel" class="shell" hidden>
+    <aside class="side">
+      <a class="brand" href="index.html">Totoposte 2027</a>
+      <p class="side-kicker">Administración</p>
+      <nav class="side-nav" aria-label="Secciones del panel">
+        <button type="button" data-view="edicion" aria-pressed="true">La edición</button>
+        <button type="button" data-view="dias">Los tres días</button>
+        <button type="button" data-view="solicitudes">Solicitudes</button>
+      </nav>
+      <button id="salir" class="btn ghost" type="button">Salir</button>
+    </aside>
 
-      <section id="panel" hidden>
-        <div class="admin-bar">
-          <div>
-            <p class="eyebrow">Solicitudes</p>
-            <h2>Edición actual</h2>
-          </div>
-          <button id="salir" class="btn" type="button">Salir</button>
+    <div class="workspace">
+      <header class="workspace-head">
+        <div>
+          <p class="eyebrow">Edición actual</p>
+          <h2 id="edicion-actual">Cargando…</h2>
         </div>
+      </header>
 
-        <form id="edicion-form" class="card form" style="margin-bottom:20px">
-          <h3>Fechas y sede · <span id="edicion-actual">[EDICIÓN]</span></h3>
-          <div class="row">
-            <label>Fecha de inicio
-              <input name="fecha_inicio" type="date">
-            </label>
-            <label>Fecha de fin
-              <input name="fecha_fin" type="date">
-            </label>
+      <form id="edicion-form" class="view card form" data-view-panel="edicion">
+        <h3>Fechas, sede y convocatoria</h3>
+        <p class="muted">La feria dura tres días. La fecha de fin tiene que ser dos días después de la de inicio.</p>
+        <div class="row">
+          <label>Fecha de inicio
+            <input name="fecha_inicio" type="date">
+          </label>
+          <label>Fecha de fin
+            <input name="fecha_fin" type="date">
+          </label>
+        </div>
+        <label>Sede
+          <input name="ubicacion" placeholder="Centro Cultural Siglo XXI">
+        </label>
+        <label class="check">
+          <input name="convocatoria" type="checkbox">
+          <span>Abrir el pre-registro de expositores</span>
+        </label>
+        <button class="btn" type="submit">Guardar edición</button>
+        <p id="edicion-status" hidden></p>
+      </form>
+
+      <form id="dias-form" class="view" data-view-panel="dias" hidden>
+        <div class="view-intro">
+          <h3>Resumen de cada jornada</h3>
+          <p class="muted">Escribe lo que pasó ese día y publícalo cuando ya pueda verse en la página.</p>
+        </div>
+        <div id="dias-editor" class="grid-3"></div>
+        <button class="btn" type="submit">Guardar los tres días</button>
+        <p id="dias-status" hidden></p>
+      </form>
+
+      <section class="view" data-view-panel="solicitudes" hidden>
+        <div class="view-intro participants-head">
+          <div>
+            <h3>Participantes</h3>
+            <p class="muted">Abre un negocio para ver los datos con los que se registró. Filtra por estado o por categoría.</p>
           </div>
-          <label>Sede
-            <input name="ubicacion" placeholder="[SEDE]">
-          </label>
-          <label class="check">
-            <input name="convocatoria" type="checkbox">
-            <span>Convocatoria abierta</span>
-          </label>
-          <button class="btn" type="submit">Guardar edición</button>
-          <p id="edicion-status" hidden></p>
-        </form>
-
-        <div id="filtros" class="filters"></div>
+          <button id="exportar" class="btn" type="button">Exportar CSV</button>
+        </div>
+        <div class="filters">
+          <div id="filtros" class="filters"></div>
+          <select id="filtro-categoria" aria-label="Filtrar por categoría">
+            <option value="todas">Todas las categorías</option>
+          </select>
+        </div>
         <p id="lista-status" hidden></p>
-        <div style="overflow:auto">
-          <table id="solicitudes">
-            <thead>
-              <tr>
-                <th>Folio</th>
-                <th>Nombre</th>
-                <th>Negocio</th>
-                <th>Categoría</th>
-                <th>Estado</th>
-                <th>Fecha</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+        <div class="participants">
+          <div class="table-wrap">
+            <table id="solicitudes">
+              <thead>
+                <tr>
+                  <th>Folio</th>
+                  <th>Nombre</th>
+                  <th>Negocio</th>
+                  <th>Usuario</th>
+                  <th>Teléfono</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <article id="ficha" class="card ficha" hidden>
+            <p class="eyebrow" id="ficha-folio"></p>
+            <h3 id="ficha-nombre"></h3>
+            <dl id="ficha-datos"></dl>
+            <p class="muted">Estos son los datos con los que se registró el negocio.</p>
+          </article>
         </div>
       </section>
     </div>
-  </main>
+  </section>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>

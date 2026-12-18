@@ -9,7 +9,11 @@ const ESTADOS = [
   { id: "rechazada", label: "Rechazada" }
 ];
 
+const FICHA_CAMPOS = "application_id, folio, nombre, negocio, telefono, usuario, redes_sociales, categoria_nombre, estado, fecha_solicitud";
+
 let filtro = "todos";
+let filtroCategoria = "todas";
+let solicitudes = [];
 
 function show(el, text, kind) {
   el.hidden = false;
@@ -22,10 +26,11 @@ async function loadSolicitudes() {
   body.replaceChildren();
   let query = db
     .from("admin_applications_view")
-    .select("folio, nombre, negocio, categoria_nombre, municipio, estado, fecha_solicitud, edicion_anio")
+    .select(FICHA_CAMPOS)
     .order("fecha_solicitud", { ascending: false });
 
   if (filtro !== "todos") query = query.eq("estado", filtro);
+  if (filtroCategoria !== "todas") query = query.eq("categoria_nombre", filtroCategoria);
 
   const { data, error } = await query;
   const status = document.getElementById("lista-status");
@@ -34,33 +39,98 @@ async function loadSolicitudes() {
     return;
   }
   status.hidden = true;
+  solicitudes = data;
   if (!data.length) {
     const row = document.createElement("tr");
-    row.innerHTML = `<td colspan="6">[TEXTO: no hay solicitudes con este filtro]</td>`;
+    const cell = document.createElement("td");
+    cell.colSpan = 6;
+    cell.textContent = "No hay solicitudes con este filtro.";
+    row.appendChild(cell);
     body.appendChild(row);
     return;
   }
   data.forEach((item) => {
     const row = document.createElement("tr");
-    const cells = [
+    row.dataset.id = item.application_id;
+    row.addEventListener("click", () => openFicha(item.application_id));
+    [
       item.folio,
       item.nombre,
       item.negocio,
-      item.categoria_nombre,
-      item.estado,
-      item.fecha_solicitud ? new Date(item.fecha_solicitud).toLocaleString("es-MX") : ""
-    ];
-    cells.forEach((value) => {
+      item.usuario,
+      item.telefono
+    ].forEach((value) => {
       const cell = document.createElement("td");
       cell.textContent = value || "";
       row.appendChild(cell);
     });
+    const state = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = `estado ${item.estado || ""}`;
+    badge.textContent = ESTADOS.find((option) => option.id === item.estado)?.label || item.estado || "";
+    state.appendChild(badge);
+    row.appendChild(state);
     body.appendChild(row);
+  });
+}
+
+function openFicha(id) {
+  const item = solicitudes.find((row) => row.application_id === id);
+  if (!item) return;
+  document.querySelectorAll("#solicitudes tbody tr").forEach((row) => {
+    row.classList.toggle("is-open", row.dataset.id === id);
+  });
+  const ficha = document.getElementById("ficha");
+  ficha.hidden = false;
+  ficha.dataset.id = id;
+  document.getElementById("ficha-folio").textContent = item.folio;
+  document.getElementById("ficha-nombre").textContent = item.nombre;
+  const datos = document.getElementById("ficha-datos");
+  datos.replaceChildren();
+  [
+    ["Negocio", item.negocio],
+    ["Teléfono", item.telefono],
+    ["Usuario", item.usuario || "—"],
+    ["Instagram o redes", item.redes_sociales || "—"],
+    ["Modalidad", item.categoria_nombre || "—"]
+  ].forEach(([label, value]) => {
+    const term = document.createElement("dt");
+    term.textContent = label;
+    const detail = document.createElement("dd");
+    detail.textContent = value || "";
+    datos.append(term, detail);
+  });
+}
+
+function exportarCsv() {
+  const headers = ["folio", "nombre", "telefono", "negocio", "usuario", "redes", "estado"];
+  const lines = [headers.join(",")];
+  solicitudes.forEach((item) => {
+    const cells = [
+      item.folio, item.nombre, item.telefono, item.negocio, item.usuario, item.redes_sociales, item.estado
+    ].map((value) => `"${String(value ?? "").replaceAll('"', '""')}"`);
+    lines.push(cells.join(","));
+  });
+  const file = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "participantes-totoposte.csv";
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+function showView(name) {
+  document.querySelectorAll(".side-nav button").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.view === name));
+  });
+  document.querySelectorAll("[data-view-panel]").forEach((panel) => {
+    panel.hidden = panel.dataset.viewPanel !== name;
   });
 }
 
 function renderFilters() {
   const bar = document.getElementById("filtros");
+  bar.replaceChildren();
   ESTADOS.forEach((item) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -91,6 +161,47 @@ async function loadEditionForm() {
   form.ubicacion.value = data.ubicacion || "";
   form.convocatoria.checked = data.convocatoria_abierta === true;
   document.getElementById("edicion-actual").textContent = data.nombre;
+  loadDays(data.id);
+}
+
+async function loadDays(editionId) {
+  const editor = document.getElementById("dias-editor");
+  editor.replaceChildren();
+  const { data, error } = await db
+    .from("edition_days")
+    .select("id, numero, fecha, titulo, resumen, publicado")
+    .eq("edition_id", editionId)
+    .order("numero");
+  const status = document.getElementById("dias-status");
+  if (error) {
+    show(status, error.message, "err");
+    return;
+  }
+  data.forEach((day) => {
+    const block = document.createElement("article");
+    block.className = "day-card";
+    block.dataset.id = day.id;
+    const header = document.createElement("header");
+    const title = document.createElement("strong");
+    title.textContent = day.titulo;
+    const when = document.createElement("time");
+    when.textContent = day.fecha || "Sin fecha";
+    header.append(title, when);
+    const area = document.createElement("textarea");
+    area.rows = 6;
+    area.placeholder = "Qué pasó este día";
+    area.value = day.resumen;
+    const publish = document.createElement("label");
+    publish.className = "check";
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = day.publicado;
+    const caption = document.createElement("span");
+    caption.textContent = "Publicar en la página";
+    publish.append(box, caption);
+    block.append(header, area, publish);
+    editor.appendChild(block);
+  });
 }
 
 document.getElementById("login-form").addEventListener("submit", async (event) => {
@@ -105,11 +216,7 @@ document.getElementById("login-form").addEventListener("submit", async (event) =
     show(status, error.message, "err");
     return;
   }
-  document.getElementById("login").hidden = true;
-  document.getElementById("panel").hidden = false;
-  renderFilters();
-  loadEditionForm();
-  loadSolicitudes();
+  openPanel();
 });
 
 document.getElementById("salir").addEventListener("click", async () => {
@@ -130,14 +237,63 @@ document.getElementById("edicion-form").addEventListener("submit", async (event)
     })
     .eq("id", form.dataset.id);
   const status = document.getElementById("edicion-status");
-  show(status, error ? error.message : "[TEXTO: edición guardada]", error ? "err" : "ok");
+  show(status, error ? error.message : "Edición guardada", error ? "err" : "ok");
+  if (!error) loadDays(form.dataset.id);
+});
+
+document.getElementById("dias-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const status = document.getElementById("dias-status");
+  const blocks = [...document.querySelectorAll("#dias-editor article")];
+  for (const block of blocks) {
+    const { error } = await db
+      .from("edition_days")
+      .update({
+        resumen: block.querySelector("textarea").value,
+        publicado: block.querySelector("input").checked
+      })
+      .eq("id", block.dataset.id);
+    if (error) {
+      show(status, error.message, "err");
+      return;
+    }
+  }
+  show(status, "Días guardados", "ok");
+});
+
+document.getElementById("exportar").addEventListener("click", exportarCsv);
+
+document.getElementById("filtro-categoria").addEventListener("change", (event) => {
+  filtroCategoria = event.currentTarget.value;
+  loadSolicitudes();
+});
+
+async function loadCategoryFilter() {
+  const select = document.getElementById("filtro-categoria");
+  const { data } = await db.from("categories").select("nombre").eq("activa", true).order("orden");
+  (data || []).forEach((item) => {
+    const option = document.createElement("option");
+    option.value = item.nombre;
+    option.textContent = item.nombre;
+    select.appendChild(option);
+  });
+}
+
+function openPanel() {
+  document.getElementById("login").hidden = true;
+  document.getElementById("panel").hidden = false;
+  showView("edicion");
+  renderFilters();
+  loadCategoryFilter();
+  loadEditionForm();
+  loadSolicitudes();
+}
+
+document.querySelectorAll(".side-nav button").forEach((button) => {
+  button.addEventListener("click", () => showView(button.dataset.view));
 });
 
 db.auth.getSession().then(({ data }) => {
   if (!data.session) return;
-  document.getElementById("login").hidden = true;
-  document.getElementById("panel").hidden = false;
-  renderFilters();
-  loadEditionForm();
-  loadSolicitudes();
+  openPanel();
 });
