@@ -6,129 +6,402 @@
   <title>Festival del Totoposte y el Elote 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="#inicio">Totoposte 2027</a>
+  <header class="nav" id="site-nav">
+    <a class="brand" href="#inicio" aria-label="Festival del Totoposte y el Elote">
+      <img src="img/logo-horizontal.png" alt="2.° Festival del Totoposte y el Elote del municipio de Macuspana">
+    </a>
     <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
     <nav class="nav-links">
       <a href="#que-es">Qué es</a>
+      <a href="#inauguracion">Inauguración</a>
       <a href="#esencia">Esencia</a>
       <a href="#participantes">Participantes</a>
-      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#como-funciona">Proceso</a>
       <a href="#pre-registro">Pre-registro</a>
-      <a href="#fechas">Fechas</a>
-      <a href="#asistencia">Asistencia</a>
       <a href="#ubicacion">Ubicación</a>
+      <a href="#fechas">Fechas</a>
+      <a class="nav-cta" href="#pre-registro">Quiero ser expositor</a>
     </nav>
-    <a class="nav-cta" href="#pre-registro">Pre-registrarme</a>
+    <span class="nav-balance" aria-hidden="true">Quiero ser expositor</span>
   </header>
 
   <main id="inicio">
     <section class="hero">
-      <div class="hero-inner">
-        <p class="eyebrow">Edición 2027</p>
-        <h1>Festival del Totoposte y el Elote</h1>
-        <p class="lede">[TEXTO: frase de identidad]</p>
-        <div class="hero-meta">
-          <span class="glass" id="edicion-nombre">[EDICIÓN]</span>
-          <span class="glass"><span id="fecha-inicio">[FECHA]</span> – <span id="fecha-fin">[FECHA]</span></span>
-          <span class="glass" id="sede">[SEDE]</span>
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="img/banner-horizontal.jpg">
+          <source src="img/invitacion-festival-v2.mp4" type="video/mp4">
+        </video>
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-inner">
+          <h1 class="solo-lectura">Festival del Totoposte y el Elote</h1>
+          <div class="hero-actions">
+            <a class="btn" href="#pre-registro">Pre-registrarme</a>
+            <a class="btn ghost" href="#que-es">Conocer el festival</a>
+          </div>
         </div>
-        <a class="btn" href="#pre-registro">Pre-registrarme</a>
-        <p id="edition-status" hidden></p>
+      </div>
+      <p hidden>
+        <span id="fecha-inicio">19 mar</span>
+        <span id="fecha-fin">21 mar</span>
+        <span id="sede">Centro Cultural Siglo XXI</span>
+        <span id="edicion-nombre"></span>
+        <span id="edition-status"></span>
+      </p>
+    </section>
+
+    <section class="respaldo" aria-label="Instituciones que respaldan el festival">
+      <div class="respaldo-inner">
+        <p class="respaldo-label">Evento impulsado por</p>
+        <img class="respaldo-logos" src="img/logos-gobierno.png" alt="Tabasco Gobierno del Pueblo, Secretaría de Turismo y Desarrollo Económico, y H. Ayuntamiento de Macuspana 2024-2027.">
       </div>
     </section>
 
     <section id="que-es" class="bone">
-      <div class="wrap center">
+      <div class="wrap que-es-panel">
         <p class="eyebrow">Qué es</p>
-        <h2>[TEXTO: título de origen]</h2>
-        <p class="muted">[TEXTO]</p>
+        <h2>El festival del <span class="title-accent">maíz vivo</span> de Macuspana</h2>
+        <p class="que-es-sub">Una celebración que honra nuestras raíces, nuestros sabores y la identidad de Macuspana.</p>
+        <p class="que-es-explica">El Festival del Totoposte y el Elote reúne la tradición culinaria de Tabasco alrededor del maíz: el totoposte y el elote como sabor ancestral, y a productores, cocineros y artesanos que lo mantienen vivo en Macuspana.</p>
+        <div class="oficios" aria-label="Durante tres días se encuentran productores, cocineros y artesanos">
+          <p class="oficios-label">Durante 3 días</p>
+          <ul class="oficios-grid">
+            <li class="oficio">
+              <div class="oficio-figure" aria-hidden="true">
+                <svg class="silueta silueta-productor" viewBox="0 0 140 150" role="img">
+                  <ellipse class="sombra" cx="62" cy="138" rx="28" ry="5"/>
+                  <path class="suelo" d="M16 130h88" stroke="#183D20" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+                  <g class="planta">
+                    <path d="M26 130v-16" stroke="#183D20" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M26 120c-7-3-9-10-3-14" fill="none" stroke="#2F6A3A" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M26 124c7-2 10-8 5-13" fill="none" stroke="#2F6A3A" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+                  <g class="cuerpo">
+                    <circle cx="62" cy="34" r="13" fill="#4F160D"/>
+                    <g class="sombrero">
+                      <ellipse cx="62" cy="26" rx="22" ry="5" fill="#EFAC15"/>
+                      <path d="M48 26c2-12 8-18 14-18s12 6 14 18" fill="#A87400"/>
+                      <ellipse cx="62" cy="24" rx="12" ry="3" fill="#EFAC15"/>
+                    </g>
+                    <path d="M40 56c4-10 16-14 22-14s18 4 22 14l8 46H32l8-46z" fill="#183D20"/>
+                    <path d="M44 102v26h10V102zm26 0v26h10V102z" fill="#4F160D"/>
+                    <g class="brazo-izq">
+                      <path d="M40 62c-10 10-14 22-10 30l10-3c-2-5 1-13 8-20z" fill="#2F6A3A"/>
+                    </g>
+                    <g class="brazo-der">
+                      <path d="M84 60c10 2 16 4 22 10" fill="none" stroke="#2F6A3A" stroke-width="11" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                  <g class="mazorca">
+                    <path d="M108 58c3-8 8-8 11 0" fill="#183D20"/>
+                    <ellipse cx="113.5" cy="78" rx="7" ry="16" fill="#EFAC15"/>
+                    <g fill="#A87400" opacity="0.8">
+                      <circle cx="110" cy="68" r="1.3"/><circle cx="113.5" cy="67" r="1.3"/><circle cx="117" cy="68" r="1.3"/>
+                      <circle cx="110" cy="74" r="1.3"/><circle cx="113.5" cy="73" r="1.3"/><circle cx="117" cy="74" r="1.3"/>
+                      <circle cx="110" cy="80" r="1.3"/><circle cx="113.5" cy="79" r="1.3"/><circle cx="117" cy="80" r="1.3"/>
+                      <circle cx="110" cy="86" r="1.3"/><circle cx="113.5" cy="85" r="1.3"/><circle cx="117" cy="86" r="1.3"/>
+                    </g>
+                    <path d="M107 64c-5 3-6 9-2 14" fill="none" stroke="#2F6A3A" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M120 64c5 3 6 9 2 14" fill="none" stroke="#2F6A3A" stroke-width="2.5" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+              <p class="oficio-nombre">Productor</p>
+            </li>
+            <li class="oficio">
+              <div class="oficio-figure" aria-hidden="true">
+                <svg class="silueta silueta-cocinero" viewBox="0 0 150 150" role="img">
+                  <ellipse class="sombra" cx="88" cy="138" rx="28" ry="5"/>
+                  <g class="cuerpo">
+                    <path d="M74 16c0-10 8-16 18-16s18 6 18 16v6H74z" fill="#F7F4EE"/>
+                    <circle cx="92" cy="34" r="13" fill="#4F160D"/>
+                    <path d="M70 52c6-10 14-12 22-12s16 2 22 12l6 46H64l6-46z" fill="#EFAC15"/>
+                    <g class="mandil">
+                      <path d="M76 68h32v34c0 6-6 10-16 10s-16-4-16-10z" fill="#F7F4EE"/>
+                      <path d="M76 68h32" stroke="#4F160D" stroke-width="2"/>
+                      <circle cx="92" cy="80" r="2.5" fill="#4F160D"/>
+                    </g>
+                    <path d="M74 98v30h10V98zm28 0v30h10V98z" fill="#4F160D"/>
+                    <g class="brazo-der">
+                      <path d="M114 60c8 10 8 20 4 28" fill="none" stroke="#A87400" stroke-width="11" stroke-linecap="round"/>
+                    </g>
+                    <g class="brazo-izq">
+                      <path d="M70 62c-14 8-24 10-30 8" fill="none" stroke="#A87400" stroke-width="11" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                  <g class="olla">
+                    <ellipse cx="34" cy="118" rx="24" ry="8" fill="#4F160D"/>
+                    <path d="M12 118v-18c0-10 10-16 22-16s22 6 22 16v18" fill="#183D20"/>
+                    <ellipse cx="34" cy="100" rx="22" ry="7" fill="#2F6A3A"/>
+                    <ellipse cx="34" cy="100" rx="14" ry="4" fill="#EFAC15" opacity="0.55"/>
+                    <g class="vapor">
+                      <path d="M26 92c0-8 3-10 3-16" fill="none" stroke="#A87400" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+                      <path d="M34 90c0-9 3-11 3-18" fill="none" stroke="#A87400" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+                      <path d="M42 92c0-7 3-9 3-15" fill="none" stroke="#A87400" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+                    </g>
+                    <g class="cucharon">
+                      <rect x="32" y="78" width="3.5" height="34" rx="1.5" fill="#4F160D"/>
+                      <ellipse cx="33.75" cy="112" rx="9" ry="5" fill="#4F160D"/>
+                      <ellipse cx="33.75" cy="112" rx="5" ry="2.5" fill="#EFAC15" opacity="0.7"/>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <p class="oficio-nombre">Cocinero</p>
+            </li>
+            <li class="oficio">
+              <div class="oficio-figure" aria-hidden="true">
+                <svg class="silueta silueta-artesano" viewBox="0 0 150 150" role="img">
+                  <ellipse class="sombra" cx="75" cy="138" rx="32" ry="5"/>
+                  <g class="cuerpo">
+                    <circle cx="75" cy="28" r="14" fill="#4F160D"/>
+                    <g class="panuelo">
+                      <path d="M60 24c4-10 10-14 15-14s11 4 15 14l-4 4H64z" fill="#EFAC15"/>
+                      <path d="M90 26c8 2 12 8 10 14l-8-2c2-4 0-8-4-10z" fill="#A87400"/>
+                    </g>
+                    <path d="M51 52c6-10 16-12 24-12s18 2 24 12l5 34H46l5-34z" fill="#4F160D"/>
+                    <g class="delantal">
+                      <path d="M58 70h34v28c0 5-6 8-17 8s-17-3-17-8z" fill="#6B8047"/>
+                      <path d="M58 70h34" stroke="#183D20" stroke-width="2"/>
+                    </g>
+                    <path d="M55 86v42h10V86zm30 0v42h10V86z" fill="#183D20"/>
+                    <g class="brazo-izq">
+                      <path d="M51 58c-4 12 0 22 8 28" fill="none" stroke="#6B8047" stroke-width="11" stroke-linecap="round"/>
+                    </g>
+                    <g class="brazo-der">
+                      <path d="M99 58c4 12 0 22-8 28" fill="none" stroke="#6B8047" stroke-width="11" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                  <g class="torno">
+                    <ellipse cx="75" cy="124" rx="28" ry="7" fill="#4F160D"/>
+                    <ellipse cx="75" cy="120" rx="18" ry="4.5" fill="#183D20"/>
+                  </g>
+                  <g class="vasija">
+                    <path d="M60 84c0-8 7-14 15-14s15 6 15 14v24c0 8-7 12-15 12s-15-4-15-12z" fill="#EFAC15"/>
+                    <ellipse cx="75" cy="84" rx="15" ry="5" fill="#A87400"/>
+                    <ellipse cx="75" cy="84" rx="9" ry="3" fill="#4F160D" opacity="0.28"/>
+                  </g>
+                </svg>
+              </div>
+              <p class="oficio-nombre">Artesano</p>
+            </li>
+          </ul>
+          <p class="oficios-cierre">
+            <span class="oficios-cierre-gold">Juntos dan vida a una nueva historia,</span>
+            <span class="oficios-cierre-ink"> tejida con el maíz de Macuspana.</span>
+          </p>
+          <p class="oficios-dias">
+            <span class="oficios-dias-lead">Los días 19, 20 y 21 de marzo, el Centro Cultural Siglo XXI en Macuspana se vuelve punto de encuentro</span>
+            <span class="oficios-dias-soft">para compartir, celebrar y reconocer el valor cultural de nuestra gastronomía.</span>
+          </p>
+        </div>
+      </div>
+      <div class="section-divider" aria-hidden="true">
+        <span class="section-divider-line"></span>
+        <span class="section-divider-mark"></span>
+        <span class="section-divider-line"></span>
       </div>
     </section>
 
-    <section id="esencia" class="dark">
-      <div class="wrap center">
-        <p class="eyebrow">Esencia</p>
-        <h2>[TEXTO: título de esencia]</h2>
-        <p class="lede">[TEXTO]</p>
+    <section id="inauguracion" class="dark">
+      <div class="inauguracion-bubbles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="wrap inauguracion-panel">
+        <div class="inauguracion-head">
+          <p class="eyebrow">Inauguración</p>
+          <h2><span class="title-accent">Ceremonia de apertura</span></h2>
+        </div>
+        <div class="inauguracion-layout">
+          <div class="inauguracion-copy">
+            <p class="inauguracion-texto">El H. Ayuntamiento de Macuspana, Tabasco, encabezado por el Lic. Gaspar Trinidad Díaz Falcón, tiene el honor de invitarle a la ceremonia&nbsp;de&nbsp;inauguración del 2.° Festival del Totoposte y el Elote.</p>
+            <div class="inauguracion-meta">
+              <p class="lede accent">Viernes 19 de marzo · 12:00 horas</p>
+              <p class="body light">Centro Cultural Siglo XXI<br>Macuspana, Tabasco<br>Parque de Feria, Domo principal</p>
+            </div>
+          </div>
+          <div class="inauguracion-media">
+            <video id="inauguracion-video" class="section-video" autoplay loop playsinline preload="metadata" poster="img/banner-horizontal.jpg" aria-label="Invitación en video al 2.° Festival del Totoposte y el Elote">
+              <source src="img/invitacion-festival-v2.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="inauguracion-audio" id="inauguracion-audio" aria-label="Activar o silenciar audio" aria-pressed="false">
+              <span class="inauguracion-audio-label">Audio</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="section-divider" aria-hidden="true">
+        <span class="section-divider-line"></span>
+        <span class="section-divider-mark"></span>
+        <span class="section-divider-line"></span>
+      </div>
+    </section>
+
+    <section id="esencia" class="bone">
+      <div class="wrap esencia-layout">
+        <div class="esencia-copy">
+          <p class="eyebrow">Esencia</p>
+          <h2>Antes de ser un <span class="title-accent">evento</span>, fue una <span class="title-accent">tradición viva</span></h2>
+          <p class="esencia-sub">El totoposte nace del maíz, del fuego de las manos que nos mantienen vivos</p>
+          <p class="esencia-lede">El totoposte es una tortilla de maíz nixtamalizado, tostada al fuego hasta quedar crujiente y aromática. En Macuspana no es solo comida: es memoria de cocina, trabajo compartido y herencia de generaciones. El elote y el totoposte cuentan la historia de esta tierra; el festival nace para honrar ese origen y a quienes lo mantienen vivo.</p>
+        </div>
+        <div class="esencia-media">
+          <img class="poster poster-tall" src="img/cartel-vertical.jpg" alt="Cartel oficial del 2° Festival del Totoposte y el Elote frente a la iglesia de Macuspana.">
+        </div>
+      </div>
+      <div class="section-divider" aria-hidden="true">
+        <span class="section-divider-line"></span>
+        <span class="section-divider-mark"></span>
+        <span class="section-divider-line"></span>
       </div>
     </section>
 
     <section id="participantes" class="bone">
-      <div class="wrap">
-        <div class="center">
+      <div class="wrap participantes-panel">
+        <div class="participantes-head">
           <p class="eyebrow">Participantes</p>
-          <h2>[TEXTO: quiénes pueden participar]</h2>
-          <p class="muted">[TEXTO]</p>
+          <h2>¿Quiénes pueden <span class="title-accent">participar</span> como <span class="title-accent">expositores</span>?</h2>
+          <p class="participantes-lead">Abrimos el llamado a quienes cultivan, emprenden o crean con las manos, y quieren sumarse al festival en rubros ligados al maíz y lo que nace de él. Inscribirse no tiene costo, los lugares son limitados y el comité confirma a cada proyecto tras la revisión.</p>
         </div>
-        <div id="categorias" class="grid-4" style="margin-top:28px"></div>
+        <div class="grid-4 participantes-grid">
+          <article class="card">
+            <div class="icon icon-anim" aria-hidden="true">
+              <svg class="icon-svg icon-campo" viewBox="0 0 40 40" role="img">
+                <ellipse class="icon-sombra" cx="20" cy="34" rx="10" ry="2.2" fill="rgba(79,22,13,0.14)"/>
+                <path d="M20 31V16" stroke="#183D20" stroke-width="2" stroke-linecap="round"/>
+                <path class="icon-hoja icon-hoja-izq" d="M20 24c-6-2-9-7-9-12 6 1 9 6 9 12z" fill="#2f6a3a"/>
+                <path class="icon-hoja icon-hoja-der" d="M20 22c6-2 9-7 9-12-6 1-9 6-9 12z" fill="#183D20"/>
+                <g class="icon-mazorca">
+                  <ellipse cx="20" cy="12" rx="5.2" ry="7.2" fill="#efac15"/>
+                  <ellipse cx="20" cy="12" rx="3.6" ry="5.4" fill="#a87400" opacity="0.35"/>
+                  <path d="M17 8.5h6M16.5 12h7M17 15.5h6" stroke="#4f160d" stroke-width="0.8" opacity="0.35"/>
+                </g>
+              </svg>
+            </div>
+            <h3>Producción del campo</h3>
+            <p class="muted">Productores de maíz, molienda y quienes elaboran derivados del elote y del totoposte desde el territorio.</p>
+          </article>
+          <article class="card">
+            <div class="icon icon-anim" aria-hidden="true">
+              <svg class="icon-svg icon-pan" viewBox="0 0 40 40" role="img">
+                <ellipse class="icon-sombra" cx="20" cy="34" rx="11" ry="2.2" fill="rgba(79,22,13,0.14)"/>
+                <path class="icon-pan-body" d="M8 24c1-8 6-12 12-12s11 4 12 12c-3 4-8 5-12 5s-9-1-12-5z" fill="#efac15"/>
+                <path d="M11 23c2-5 5-7 9-7s7 2 9 7" fill="none" stroke="#a87400" stroke-width="1.4" stroke-linecap="round"/>
+                <path class="icon-vapor" d="M14 14c0-2 1.5-3 1.5-5M20 12c0-2.5 1.5-3.5 1.5-5.5M26 14c0-2 1.5-3 1.5-5" fill="none" stroke="#2f6a3a" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+              </svg>
+            </div>
+            <h3>Panadería artesanal</h3>
+            <p class="muted">Quienes hornean panes y dulces a base de maíz, entre recetas tradicionales e innovaciones locales.</p>
+          </article>
+          <article class="card">
+            <div class="icon icon-anim" aria-hidden="true">
+              <svg class="icon-svg icon-manos" viewBox="0 0 40 40" role="img">
+                <ellipse class="icon-sombra" cx="20" cy="34" rx="10" ry="2.2" fill="rgba(79,22,13,0.14)"/>
+                <g class="icon-mano-izq">
+                  <path d="M9 28c0-5 3-9 7-10l2 3c-3 1-5 4-5 7z" fill="#4f160d"/>
+                  <path d="M16 18c-1-4 1-8 4-9 1 3 1 6-1 9z" fill="#a87400"/>
+                </g>
+                <g class="icon-mano-der">
+                  <path d="M31 28c0-5-3-9-7-10l-2 3c3 1 5 4 5 7z" fill="#4f160d"/>
+                  <path d="M24 18c1-4-1-8-4-9-1 3-1 6 1 9z" fill="#a87400"/>
+                </g>
+                <ellipse class="icon-pieza" cx="20" cy="22" rx="4.5" ry="3.2" fill="#efac15"/>
+                <path d="M17.5 22h5" stroke="#183D20" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
+              </svg>
+            </div>
+            <h3>Hecho a mano</h3>
+            <p class="muted">Oficios y piezas creadas a mano con técnicas tradicionales que pasan de generación en generación.</p>
+          </article>
+          <article class="card">
+            <div class="icon icon-anim" aria-hidden="true">
+              <svg class="icon-svg icon-mesa" viewBox="0 0 40 40" role="img">
+                <ellipse class="icon-sombra" cx="20" cy="34" rx="11" ry="2.2" fill="rgba(79,22,13,0.14)"/>
+                <g class="icon-olla">
+                  <path d="M12 20h16l-1.5 10H13.5z" fill="#183D20"/>
+                  <path d="M11 20h18" stroke="#2f6a3a" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M12 20c0-4 3.5-7 8-7s8 3 8 7" fill="none" stroke="#a87400" stroke-width="1.6"/>
+                  <circle cx="20" cy="16" r="1.3" fill="#efac15"/>
+                </g>
+                <g class="icon-vapor-mesa" fill="none" stroke="#efac15" stroke-width="1.2" stroke-linecap="round" opacity="0.8">
+                  <path d="M15 12c0-2 1-3 1-4.5"/>
+                  <path d="M20 10c0-2.2 1-3.2 1-5"/>
+                  <path d="M25 12c0-2 1-3 1-4.5"/>
+                </g>
+              </svg>
+            </div>
+            <h3>Cocina y mesa</h3>
+            <p class="muted">Fondas, cocina de antojo y bebidas tradicionales como atoles, pozoles y tejate para compartir en la feria.</p>
+          </article>
+        </div>
+      </div>
+      <div class="section-divider" aria-hidden="true">
+        <span class="section-divider-line"></span>
+        <span class="section-divider-mark"></span>
+        <span class="section-divider-line"></span>
       </div>
     </section>
 
     <section id="como-funciona" class="dark">
-      <div class="wrap">
-        <div class="center">
+      <div class="wrap proceso-panel">
+        <div class="proceso-head">
           <p class="eyebrow">Cómo funciona</p>
-          <h2>[TEXTO: título del proceso]</h2>
+          <h2><span class="title-accent">Tres pasos, sin costo de registro</span></h2>
         </div>
-        <div class="grid-3" style="margin-top:28px">
-          <article class="card"><div class="icon">01</div><h3>[TEXTO: paso 1]</h3><p class="muted">[TEXTO]</p></article>
-          <article class="card"><div class="icon">02</div><h3>[TEXTO: paso 2]</h3><p class="muted">[TEXTO]</p></article>
-          <article class="card"><div class="icon">03</div><h3>[TEXTO: paso 3]</h3><p class="muted">[TEXTO]</p></article>
+        <div class="grid-3 proceso-grid">
+          <article class="card"><div class="icon icon-step" aria-hidden="true"><span>01</span></div><h3>Regístrate</h3><p class="muted">Deja los datos de tu negocio y tu modalidad.</p></article>
+          <article class="card"><div class="icon icon-step" aria-hidden="true"><span>02</span></div><h3>Te contactamos</h3><p class="muted">Nos comunicamos contigo para continuar el proceso.</p></article>
+          <article class="card"><div class="icon icon-step" aria-hidden="true"><span>03</span></div><h3>Confirmamos</h3><p class="muted">Confirmamos tu participación mediante chat.</p></article>
         </div>
+      </div>
+      <div class="section-divider" aria-hidden="true">
+        <span class="section-divider-line"></span>
+        <span class="section-divider-mark"></span>
+        <span class="section-divider-line"></span>
       </div>
     </section>
 
-    <section id="pre-registro" class="bone">
-      <div class="wrap grid-2">
-        <div>
+    <section id="pre-registro" class="bone convocatoria-sin-actividad">
+      <div class="wrap pre-registro-layout">
+        <div class="pre-registro-copy">
           <p class="eyebrow">Pre-registro</p>
-          <h2>Pre-registro de expositores</h2>
-          <p class="muted">[TEXTO: explicación breve del pre-registro]</p>
-          <p id="aviso-convocatoria" class="notice">[TEXTO: aviso de convocatoria cerrada]</p>
+          <h2><span class="title-accent">Pre-registro</span> de <span class="title-accent">expositores</span></h2>
+          <p class="pre-registro-lead">Cupo limitado. La solicitud no cobra y no confirma el lugar por sí sola.</p>
+          <!-- Cambia la clase de la sección a convocatoria-activa / convocatoria-sin-actividad -->
+          <p id="aviso-convocatoria" class="notice convocatoria-aviso">Convocatoria sin actividad. Cuando se active, podrás enviar tu pre-registro aquí.</p>
         </div>
-        <div class="card">
+        <div class="card pre-registro-card">
           <form id="pre-form" class="form">
             <label>Nombre completo
               <input name="nombre" required minlength="3" autocomplete="name">
             </label>
-            <div class="row">
-              <label>Correo
-                <input name="correo" type="email" required autocomplete="email">
-              </label>
-              <label>Teléfono
-                <input name="telefono" type="tel" required inputmode="tel" placeholder="10 dígitos">
-              </label>
-            </div>
+            <label>Teléfono
+              <input name="telefono" type="tel" required inputmode="tel" placeholder="10 dígitos">
+            </label>
             <label>Nombre del negocio
               <input name="negocio" required minlength="2">
             </label>
-            <label>Municipio
-              <input name="municipio" required minlength="2">
+            <label>Usuario
+              <input name="usuario" required minlength="2" maxlength="80" placeholder="@usuario">
             </label>
-            <label>Categoría
+            <label>Instagram o redes sociales
+              <input name="redes" required placeholder="@instagram">
+            </label>
+            <label>Modalidad
               <select name="categoria" id="categoria" required>
-                <option value="">[ELEGIR CATEGORÍA]</option>
+                <option value="">Selecciona una modalidad</option>
               </select>
-            </label>
-            <label>Descripción del producto
-              <textarea name="descripcion" required minlength="10"></textarea>
-            </label>
-            <label>Redes sociales
-              <input name="redes" placeholder="[TEXTO: opcional]">
-            </label>
-            <label>Observaciones
-              <textarea name="observaciones" placeholder="[TEXTO: opcional]"></textarea>
             </label>
             <label class="check">
               <input name="privacidad" type="checkbox" required>
-              <span>[TEXTO: aceptación del aviso de privacidad]</span>
+              <span>Acepto que mis datos se usen solo para el registro del festival.</span>
             </label>
-            <button class="btn" type="submit">Enviar pre-registro</button>
+            <button class="btn btn-registro" type="submit" disabled>Enviar pre-registro</button>
             <p id="form-status" hidden></p>
           </form>
           <div id="comprobante" hidden>
@@ -137,49 +410,113 @@
             <p>Edición: <strong id="comprobante-edicion"></strong></p>
             <p>Estado: <strong id="comprobante-estado"></strong></p>
             <p>Fecha: <span id="comprobante-fecha"></span></p>
-            <p class="muted">[TEXTO: qué sigue después del folio]</p>
+            <a id="whatsapp-registro" class="btn" href="#" target="_blank" rel="noopener">Avisar por WhatsApp</a>
           </div>
         </div>
       </div>
-    </section>
-
-    <section id="fechas" class="dark">
-      <div class="wrap">
-        <p class="eyebrow">Fechas</p>
-        <h2>Edición 2027</h2>
-        <p class="lede">Inicio: <span id="fecha-inicio-2">[FECHA]</span> · Fin: <span id="fecha-fin-2">[FECHA]</span></p>
-        <p class="muted">[TEXTO: nota de fechas por anunciar]</p>
-        <article class="archive">
-          <span class="tag" id="archivo-estado">Convocatoria cerrada</span>
-          <h3>Archivo 2026</h3>
-          <p id="archivo-fechas">[FECHA]</p>
-          <p id="archivo-sede">[SEDE]</p>
-          <p>[TEXTO: memoria breve de la edición 2026]</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="asistencia" class="bone">
-      <div class="wrap center">
-        <p class="eyebrow">Asistencia</p>
-        <h2>[TEXTO: título para visitantes]</h2>
-        <p class="muted">[TEXTO]</p>
+      <div class="section-divider" aria-hidden="true">
+        <span class="section-divider-line"></span>
+        <span class="section-divider-mark"></span>
+        <span class="section-divider-line"></span>
       </div>
     </section>
 
     <section id="ubicacion" class="dark">
-      <div class="wrap center">
-        <p class="eyebrow">Ubicación</p>
-        <h2 id="sede-titulo">[SEDE]</h2>
-        <p class="lede">[TEXTO: cómo llegar]</p>
+      <div class="wrap section-panel ubicacion-layout">
+        <p class="ubicacion-badge">Ubicación</p>
+        <div class="ubicacion-intro">
+          <h2 id="sede-titulo"><span class="title-accent">Ubicación del evento</span></h2>
+          <p class="ubicacion-sub">El festival del Totoposte y elote se realiza en el Centro Cultural Siglo XXI, parque de feria, en Macuspana, Tabasco</p>
+        </div>
+        <div class="ubicacion-card">
+          <div class="ubicacion-map">
+            <iframe
+              title="Ubicación del Festival — Centro Cultural Siglo XXI, Macuspana, Tabasco"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3804.7899682426844!2d-92.56889768927247!3d17.759127883107746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85eda81f16bc9249%3A0x6c3a6a4c5d5a5a5a!2sCentro%20Cultural%20Siglo%20XXI!5e0!3m2!1ses-419!2smx!4v1704067200000!5m2!1ses-419!2smx">
+            </iframe>
+          </div>
+          <div class="ubicacion-foot">
+            <div class="ubicacion-foot-place">
+              <div class="ubicacion-pin" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <strong>Centro Cultural “Siglo XXI”</strong>
+                <span>Parque de Feria · Macuspana, Tabasco</span>
+              </div>
+            </div>
+            <a class="btn ubicacion-maps-btn" href="https://maps.app.goo.gl/tSZ9B1NLqDWp6ds67" target="_blank" rel="noopener">
+              Abrir en Google Maps
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="section-divider" aria-hidden="true">
+        <span class="section-divider-line"></span>
+        <span class="section-divider-mark"></span>
+        <span class="section-divider-line"></span>
       </div>
     </section>
+
+    <section id="fechas" class="dark convocatoria-sin-actividad">
+      <div class="wrap section-panel fechas-layout">
+        <div class="section-head">
+          <p class="eyebrow">Fechas</p>
+          <h2><span class="title-accent">Segunda edición del festival</span></h2>
+          <p class="section-lead light">Inicio: <span id="fecha-inicio-2">19 mar 2027</span> · Fin: <span id="fecha-fin-2">21 mar 2027</span></p>
+          <p class="section-note">Tres días de feria: 19, 20 y 21 de marzo de 2027.</p>
+        </div>
+        <!-- Cambia la clase de #fechas / #pre-registro a convocatoria-activa o convocatoria-sin-actividad -->
+        <article class="estatus-convocatoria">
+          <span class="tag" id="estatus-convocatoria-tag">En espera</span>
+          <h3>Estatus de convocatoria</h3>
+          <p id="estatus-convocatoria-texto">La convocatoria 2027 está en espera. Cuando se active, el pre-registro quedará abierto.</p>
+          <a id="fechas-registro-btn" class="btn btn-registro" href="#pre-registro" aria-disabled="false">Ir al pre-registro</a>
+        </article>
+      </div>
+      <div class="section-divider" aria-hidden="true">
+        <span class="section-divider-line"></span>
+        <span class="section-divider-mark"></span>
+        <span class="section-divider-line"></span>
+      </div>
+    </section>
+
+    <section id="dias" class="bone">
+      <div class="wrap section-panel">
+        <div class="section-head">
+          <p class="eyebrow">Tres días</p>
+          <h2>Resumen de la feria</h2>
+          <p class="section-lead">El resumen de cada día se publica al terminar esa jornada.</p>
+        </div>
+        <div class="grid-3" id="dias-feria"></div>
+      </div>
+      <div class="section-divider" aria-hidden="true">
+        <span class="section-divider-line"></span>
+        <span class="section-divider-mark"></span>
+        <span class="section-divider-line"></span>
+      </div>
+    </section>
+
+    <section id="asistencia" class="bone">
+      <div class="wrap section-panel">
+        <div class="section-head">
+          <p class="eyebrow">Asistencia</p>
+          <h2>Entrada libre para la comunidad</h2>
+          <p class="section-lead">Familias y visitantes entran sin registro. El formulario es solo para expositores.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
-    <div class="wrap">
+    <div class="wrap footer-panel">
       <strong>Festival del Totoposte y el Elote</strong>
-      <p>[TEXTO: pie de página]</p>
+      <p>Macuspana, Tabasco · 19, 20 y 21 de marzo de 2027</p>
       <p><a href="admin.html">Panel de solicitudes</a></p>
     </div>
   </footer>
@@ -190,13 +527,13 @@
   <script>
     const inicio = document.getElementById("fecha-inicio");
     const fin = document.getElementById("fecha-fin");
-    const sede = document.getElementById("sede");
-    const mirror = new MutationObserver(() => {
+    const syncMirror = () => {
       document.getElementById("fecha-inicio-2").textContent = inicio.textContent;
       document.getElementById("fecha-fin-2").textContent = fin.textContent;
-      document.getElementById("sede-titulo").textContent = sede.textContent;
-    });
-    [inicio, fin, sede].forEach((node) => mirror.observe(node, { childList: true }));
+    };
+    syncMirror();
+    const mirror = new MutationObserver(syncMirror);
+    [inicio, fin].forEach((node) => mirror.observe(node, { childList: true, characterData: true, subtree: true }));
   </script>
 </body>
 </html>
