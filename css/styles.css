@@ -13,7 +13,7 @@
   --cream: #f7f4ee;
   --radius: 1rem;
   --nav: 72px;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: Lato, system-ui, sans-serif;
   color: var(--ink);
   background: var(--bone);
 }
@@ -328,9 +328,9 @@ p { margin: 0 0 14px; }
   width: 100%;
   margin: 0;
   font-size: clamp(32px, 4.4vw, 52px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   color: var(--gold);
   padding-bottom: 4px;
 }
@@ -452,11 +452,11 @@ p { margin: 0 0 14px; }
 }
 #que-es h2 {
   font-size: clamp(32px, 4.4vw, 52px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.12;
   max-width: none;
   width: 100%;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   padding-bottom: 4px;
   text-align: left;
   white-space: normal;
@@ -513,7 +513,7 @@ p { margin: 0 0 14px; }
   margin: 14px 0 20px;
   max-width: none;
   width: 100%;
-  font-family: Montserrat, sans-serif;
+  font-family: Lato, sans-serif;
   font-size: clamp(17px, 2.2vw, 22px);
   font-weight: 600;
   line-height: 1.35;
@@ -541,7 +541,7 @@ p { margin: 0 0 14px; }
   margin: 0 0 22px;
   padding: 7px 14px;
   border-radius: 999px;
-  font-family: Montserrat, sans-serif;
+  font-family: Lato, sans-serif;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -614,7 +614,7 @@ p { margin: 0 0 14px; }
 #que-es .silueta-artesano .brazo-der { animation-delay: 0.15s; }
 #que-es .oficio-nombre {
   margin: 8px 0 0;
-  font-family: Montserrat, sans-serif;
+  font-family: Lato, sans-serif;
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -624,7 +624,7 @@ p { margin: 0 0 14px; }
 #que-es .oficios-cierre {
   margin: 36px auto 0;
   max-width: 36ch;
-  font-family: Montserrat, sans-serif;
+  font-family: Lato, sans-serif;
   font-size: clamp(15px, 1.7vw, 18px);
   font-weight: 700;
   line-height: 1.35;
@@ -659,7 +659,7 @@ p { margin: 0 0 14px; }
   line-height: 1.45;
 }
 #que-es .oficios-dias-lead {
-  font-family: Montserrat, sans-serif;
+  font-family: Lato, sans-serif;
   font-size: clamp(15px, 1.7vw, 18px);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -736,9 +736,9 @@ p { margin: 0 0 14px; }
   width: min(100%, 24ch);
   margin: 0;
   font-size: clamp(32px, 4.4vw, 52px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   color: #1a0906;
   padding-bottom: 4px;
 }
@@ -759,7 +759,7 @@ p { margin: 0 0 14px; }
   margin: 2px 0 4px;
   max-width: none;
   width: 100%;
-  font-family: Montserrat, sans-serif;
+  font-family: Lato, sans-serif;
   font-size: clamp(17px, 2.2vw, 22px);
   font-weight: 600;
   line-height: 1.35;
@@ -838,9 +838,9 @@ p { margin: 0 0 14px; }
   width: 100%;
   margin: 0;
   font-size: clamp(22px, 3.2vw, 48px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   color: #1a0906;
   padding-bottom: 4px;
   white-space: nowrap;
@@ -1067,7 +1067,7 @@ p { margin: 0 0 14px; }
   background: rgba(239, 172, 21, 0.2);
   color: var(--coffee);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1075,11 +1075,12 @@ p { margin: 0 0 14px; }
   background: var(--gold);
   color: var(--coffee);
 }
-h1, h2, h3 { font-family: Montserrat, sans-serif; letter-spacing: -0.04em; margin: 0 0 14px; color: var(--coffee); }
-h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 800; line-height: 0.95; }
-h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 800; line-height: 1.05; max-width: 18ch; }
+h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; letter-spacing: -0.01em; margin: 0 0 14px; color: var(--coffee); text-wrap: balance; hyphens: manual; }
+.title-phrase { white-space: nowrap; }
+h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 700; line-height: 0.95; }
+h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 700; line-height: 1.05; max-width: 18ch; }
 .center h2 { margin-left: auto; margin-right: auto; }
-h3 { font-size: 20px; font-weight: 800; }
+h3 { font-size: 20px; font-weight: 600; }
 .dark h1, .dark h3 { color: var(--cream); }
 .dark h2 { color: var(--gold); }
 .dark h2 .title-accent {
@@ -1151,7 +1152,7 @@ section { padding: 96px 24px; }
   place-items: center;
   background: rgba(239, 172, 21, 0.22);
   color: var(--coffee);
-  font-family: Montserrat, sans-serif;
+  font-family: Lato, sans-serif;
   font-weight: 800;
   margin-bottom: 14px;
 }
@@ -1173,9 +1174,9 @@ section { padding: 96px 24px; }
   width: 100%;
   margin: 0;
   font-size: clamp(22px, 3.2vw, 48px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   color: var(--gold);
   padding-bottom: 4px;
   white-space: nowrap;
@@ -1273,13 +1274,13 @@ section { padding: 96px 24px; }
   justify-items: start;
 }
 #pre-registro .pre-registro-copy h2 {
-  max-width: min(100%, 16ch);
-  width: fit-content;
+  max-width: none;
+  width: 100%;
   margin: 0;
   font-size: clamp(32px, 4.4vw, 52px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   color: #1a0906;
   padding-bottom: 4px;
 }
@@ -1353,9 +1354,9 @@ section { padding: 96px 24px; }
   width: fit-content;
   margin: 0;
   font-size: clamp(32px, 4.4vw, 52px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
 }
 .section-head h2::after {
   content: "";
@@ -1386,7 +1387,7 @@ section { padding: 96px 24px; }
 #fechas .section-head h2::after {
   width: 72px;
 }
-#dias .section-head h2 { max-width: 16ch; }
+#dias .section-head h2 { max-width: none; }
 
 .dias-feria-section {
   position: relative;
@@ -1549,7 +1550,7 @@ section { padding: 96px 24px; }
 @media (prefers-reduced-motion: reduce) {
   .dias-tab-mark { transition: none; }
 }
-#asistencia .section-head h2 { max-width: 14ch; }
+#asistencia .section-head h2 { max-width: none; }
 .section-lead {
   margin: 0;
   font-size: clamp(16px, 1.6vw, 18px);
@@ -1603,7 +1604,7 @@ section { padding: 96px 24px; }
   border-radius: 999px;
   background: var(--gold);
   color: var(--coffee);
-  font-family: Montserrat, sans-serif;
+  font-family: Lato, sans-serif;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -1622,9 +1623,9 @@ section { padding: 96px 24px; }
   max-width: none;
   width: fit-content;
   font-size: clamp(26px, 3.4vw, 40px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
   color: var(--gold);
   text-align: left;
   padding-bottom: 4px;
@@ -1646,7 +1647,7 @@ section { padding: 96px 24px; }
   margin: 0;
   max-width: 100%;
   justify-self: start;
-  font-family: Montserrat, sans-serif;
+  font-family: Lato, sans-serif;
   font-size: clamp(14px, 1.55vw, 18px);
   font-weight: 600;
   line-height: 1.35;
@@ -1710,7 +1711,7 @@ section { padding: 96px 24px; }
 }
 #ubicacion .ubicacion-foot-place strong {
   display: block;
-  font-family: Montserrat, sans-serif;
+  font-family: Lato, sans-serif;
   font-size: clamp(16px, 1.8vw, 20px);
   font-weight: 800;
   color: var(--coffee);
@@ -1922,7 +1923,7 @@ textarea { min-height: 110px; resize: vertical; }
 }
 .ok { background: #e7f5ec; color: var(--green-dark); }
 .err { background: #fde8e4; color: #7a2a1b; }
-.folio { font-family: Montserrat, sans-serif; font-size: 28px; font-weight: 800; color: var(--coffee); }
+.folio { font-family: Lato, sans-serif; font-size: 28px; font-weight: 800; color: var(--coffee); }
 
 #fechas .estatus-convocatoria {
   margin-top: 0;
@@ -2078,7 +2079,8 @@ footer strong {
   color: #fff;
   display: block;
   margin-bottom: 10px;
-  font-family: Montserrat, sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
   font-size: clamp(18px, 2vw, 22px);
   letter-spacing: -0.02em;
 }
@@ -2130,7 +2132,13 @@ body.admin [hidden] { display: none !important; }
   flex-direction: column;
   gap: 18px;
 }
-.side .brand { color: var(--bone); font-size: 20px; }
+.side .brand {
+  color: var(--bone);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
 .side-kicker { margin: 0; opacity: 0.7; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .side-nav { display: grid; gap: 8px; }
 .side-nav button {
@@ -2157,6 +2165,12 @@ body.admin [hidden] { display: none !important; }
   box-shadow: 0 10px 30px rgba(79, 22, 13, 0.06);
 }
 .day-card header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.day-card strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
 .day-card time { color: var(--gold-deep); font-weight: 800; font-size: 13px; }
 .estado {
   display: inline-flex;
@@ -2183,7 +2197,7 @@ tr.is-open { background: rgba(239, 172, 21, 0.16); }
 .filters button[aria-pressed="true"] { background: var(--green-dark); color: var(--bone); }
 table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; }
 th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
-th { font-family: Montserrat, sans-serif; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+th { font-family: Lato, sans-serif; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
 .admin-bar { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
 
 @media (max-width: 900px) {
@@ -2197,11 +2211,11 @@ th { font-family: Montserrat, sans-serif; font-size: 12px; letter-spacing: 0.04e
   #inauguracion .inauguracion-head h2 { white-space: normal; }
   #esencia .esencia-layout { grid-template-columns: 1fr; gap: 28px; }
   #esencia .esencia-copy { max-width: none; }
-  #esencia .esencia-copy h2 { max-width: min(100%, 24ch); width: min(100%, 24ch); }
+  #esencia .esencia-copy h2 { max-width: 100%; width: 100%; }
   #esencia .esencia-media { justify-self: center; width: min(360px, 100%); }
   #pre-registro .pre-registro-layout { grid-template-columns: 1fr; }
   #pre-registro .pre-registro-copy { max-width: none; }
-  #pre-registro .pre-registro-copy h2 { max-width: min(100%, 16ch); }
+  #pre-registro .pre-registro-copy h2 { max-width: none; width: 100%; }
   #fechas .fechas-layout { grid-template-columns: 1fr; }
   #ubicacion .btn { width: fit-content; }
   .menu-btn { display: none; }
@@ -2223,4 +2237,43 @@ th { font-family: Montserrat, sans-serif; font-size: 12px; letter-spacing: 0.04e
   .nav-links a { font-size: 13px; padding: 8px 12px; }
   .brand { padding: 4px 8px; }
   .brand img { height: 34px; }
+}
+
+@media (max-width: 700px) {
+  h1, h2, h3,
+  footer strong {
+    line-height: 1.16;
+    text-wrap: balance;
+    hyphens: manual;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  h2,
+  #que-es h2,
+  #esencia .esencia-copy h2,
+  #participantes .participantes-head h2,
+  #como-funciona .proceso-head h2,
+  #pre-registro .pre-registro-copy h2,
+  #ubicacion .ubicacion-intro h2,
+  .section-head h2,
+  #fechas .section-head h2,
+  #dias .section-head h2,
+  #dias .dias-head h2,
+  #asistencia .section-head h2 {
+    max-width: none;
+    width: 100%;
+    white-space: normal;
+    font-size: clamp(28px, 7.4vw, 34px);
+    line-height: 1.16;
+  }
+  #participantes .participantes-head h2,
+  #como-funciona .proceso-head h2,
+  #fechas .section-head h2 {
+    font-size: clamp(26px, 6.8vw, 32px);
+  }
+  h3 { line-height: 1.2; }
+  footer strong {
+    font-size: clamp(20px, 5.6vw, 24px);
+    line-height: 1.15;
+  }
 }
