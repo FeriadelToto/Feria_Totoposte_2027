@@ -241,6 +241,19 @@ async function loadWhatsapp() {
     if (bubbles) bubbles.after(art);
     else section.insertBefore(art, section.firstChild);
   });
+  const lightSections = [
+    document.getElementById("que-es"),
+    document.getElementById("esencia"),
+    document.getElementById("participantes"),
+    document.getElementById("pre-registro"),
+    document.getElementById("asistencia")
+  ];
+  lightSections.forEach((section) => {
+    if (!section || section.querySelector(".dias-lineart")) return;
+    const art = source.cloneNode(true);
+    art.classList.add("dias-lineart-light");
+    section.insertBefore(art, section.firstChild);
+  });
 })();
 
 (function setupDiasTabs() {
