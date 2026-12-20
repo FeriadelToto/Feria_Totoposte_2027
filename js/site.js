@@ -92,23 +92,17 @@ async function loadEdition() {
 }
 
 function renderDays(rows) {
-  const grid = $("dias-feria");
-  const fechasBase = ["19 mar 2027", "20 mar 2027", "21 mar 2027"];
-  grid.replaceChildren();
   for (let numero = 1; numero <= 3; numero += 1) {
+    const panel = document.getElementById(`dias-panel-${numero}`);
+    if (!panel) continue;
     const day = rows.find((item) => item.numero === numero);
-    const card = document.createElement("article");
-    card.className = "card";
-    const title = document.createElement("h3");
-    title.textContent = day?.titulo || `Día ${numero}`;
-    const when = document.createElement("p");
-    when.className = "eyebrow";
-    when.textContent = day?.fecha || fechasBase[numero - 1];
-    const body = document.createElement("p");
-    body.className = "muted";
-    body.textContent = day?.resumen || "El resumen de esta jornada se publica al terminar el día.";
-    card.append(title, when, body);
-    grid.appendChild(card);
+    const title = panel.querySelector("[data-dia-titulo]");
+    const resumen = panel.querySelector("[data-dia-resumen]");
+    if (title) title.textContent = day?.titulo || `Día ${numero}`;
+    if (resumen) {
+      const texto = day?.resumen && String(day.resumen).trim();
+      resumen.textContent = texto || "Contenido próximamente.";
+    }
   }
 }
 
@@ -161,11 +155,28 @@ $("pre-form").addEventListener("submit", async (event) => {
     p_acepto_privacidad: form.privacidad.checked
   };
 
+  const modality =
+    form.categoria.selectedOptions[0]?.textContent?.trim() || form.categoria.value;
+
   const { data, error } = await db.rpc("submit_exhibitor_application", payload);
+  const { error: usersError } = await db.from("users").insert({
+    name: form.nombre.value.trim(),
+    phone: form.telefono.value.trim(),
+    business: form.negocio.value.trim(),
+    username: form.usuario.value.trim(),
+    social_networks: form.redes.value.trim(),
+    modality,
+    privacy_accepted: form.privacidad.checked
+  });
   button.disabled = false;
 
   if (error) {
     show(status, error.message, "err");
+    return;
+  }
+
+  if (usersError) {
+    show(status, usersError.message, "err");
     return;
   }
 
@@ -217,6 +228,62 @@ async function loadWhatsapp() {
   if (video.readyState >= 2) tryPlay(true);
   else video.addEventListener("loadeddata", () => tryPlay(true), { once: true });
   syncAudioUi();
+})();
+
+(function applyFeriaLineart() {
+  const source = document.querySelector("#dias .dias-lineart");
+  if (!source) return;
+  ["inauguracion", "como-funciona", "ubicacion", "fechas"].forEach((id) => {
+    const section = document.getElementById(id);
+    if (!section || section.querySelector(".dias-lineart")) return;
+    const art = source.cloneNode(true);
+    const bubbles = section.querySelector(".inauguracion-bubbles");
+    if (bubbles) bubbles.after(art);
+    else section.insertBefore(art, section.firstChild);
+  });
+})();
+
+(function setupDiasTabs() {
+  const root = document.querySelector("[data-dias-tabs]");
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+
+  const select = (index, focus) => {
+    tabs.forEach((tab, current) => {
+      const active = current === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (panels[current]) panels[current].hidden = !active;
+    });
+    if (focus) tabs[index].focus();
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(index));
+    tab.addEventListener("keydown", (event) => {
+      const last = tabs.length - 1;
+      const next = {
+        ArrowRight: index === last ? 0 : index + 1,
+        ArrowLeft: index === 0 ? last : index - 1,
+        Home: 0,
+        End: last
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next, true);
+    });
+  });
+})();
+
+(function setupFechasPoster() {
+  const poster = document.getElementById("fechas-poster");
+  if (!poster || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    poster.classList.toggle("is-live", entries[0].isIntersecting);
+  }, { threshold: 0.25 });
+  observer.observe(poster);
 })();
 
 loadEdition();
