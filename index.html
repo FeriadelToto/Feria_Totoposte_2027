@@ -15,8 +15,8 @@
     <a class="brand" href="#inicio" aria-label="Festival del Totoposte y el Elote">
       <img src="img/logo-horizontal.png" alt="2.° Festival del Totoposte y el Elote del municipio de Macuspana">
     </a>
-    <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
-    <nav class="nav-links" aria-label="Principal">
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-principal">☰</button>
+    <nav class="nav-links" id="nav-principal" aria-label="Principal">
       <a href="#que-es">Qué es</a>
       <a href="#inauguracion">Inauguración</a>
       <a href="#esencia">Esencia</a>
@@ -392,9 +392,6 @@
             <label>Nombre del negocio
               <input name="negocio" required minlength="2" autocomplete="organization">
             </label>
-            <label>Usuario
-              <input name="usuario" required minlength="2" maxlength="80" placeholder="@usuario" autocomplete="username">
-            </label>
             <label>Instagram o redes sociales
               <input name="redes" required placeholder="@instagram">
             </label>
@@ -402,6 +399,9 @@
               <select name="categoria" id="categoria" required>
                 <option value="">Selecciona una modalidad</option>
               </select>
+            </label>
+            <label id="otro-modalidad" hidden>Cuál modalidad
+              <input name="otro" maxlength="200" autocomplete="off">
             </label>
             <label class="check">
               <input name="privacidad" type="checkbox" required>
@@ -555,7 +555,7 @@
         <div class="section-head dias-head">
           <p class="eyebrow">Actualización de la feria</p>
           <h2>Lo que pasa cada día</h2>
-          <p class="section-lead light">19, 20 y 21 de diciembre de 2027. Elige un día para ver su resumen y su galería.</p>
+          <p class="section-lead light">19, 20 y 21 de marzo de 2027. Elige un día para ver su resumen y su galería.</p>
         </div>
         <div class="dias-tabs" data-dias-tabs>
           <div class="dias-tablist" role="tablist" aria-label="Días de la feria">
@@ -577,7 +577,7 @@
           </div>
           <div class="dias-tab-rule" aria-hidden="true"></div>
           <div class="dias-dia" role="tabpanel" id="dias-panel-1" aria-labelledby="dias-tab-1" data-dia="1">
-            <p class="dias-fecha">19 de diciembre de 2027</p>
+            <p class="dias-fecha">19 de marzo de 2027</p>
             <h3 data-dia-titulo>Día 1</h3>
             <p class="dias-resumen" data-dia-resumen>Contenido próximamente.</p>
             <div class="dias-galeria" aria-label="Galería del día 1">
@@ -587,7 +587,7 @@
             </div>
           </div>
           <div class="dias-dia" role="tabpanel" id="dias-panel-2" aria-labelledby="dias-tab-2" data-dia="2" hidden>
-            <p class="dias-fecha">20 de diciembre de 2027</p>
+            <p class="dias-fecha">20 de marzo de 2027</p>
             <h3 data-dia-titulo>Día 2</h3>
             <p class="dias-resumen" data-dia-resumen>Contenido próximamente.</p>
             <div class="dias-galeria" aria-label="Galería del día 2">
@@ -597,7 +597,7 @@
             </div>
           </div>
           <div class="dias-dia" role="tabpanel" id="dias-panel-3" aria-labelledby="dias-tab-3" data-dia="3" hidden>
-            <p class="dias-fecha">21 de diciembre de 2027</p>
+            <p class="dias-fecha">21 de marzo de 2027</p>
             <h3 data-dia-titulo>Día 3</h3>
             <p class="dias-resumen" data-dia-resumen>Contenido próximamente.</p>
             <div class="dias-galeria" aria-label="Galería del día 3">
@@ -642,9 +642,9 @@
         <section class="footer-col" aria-labelledby="footer-horarios">
           <h2 id="footer-horarios">Horarios</h2>
           <ul class="footer-hours">
-            <li><span>19 de diciembre</span> Horario por confirmar</li>
-            <li><span>20 de diciembre</span> Horario por confirmar</li>
-            <li><span>21 de diciembre</span> Horario por confirmar</li>
+            <li><span>19 de marzo</span> Horario por confirmar</li>
+            <li><span>20 de marzo</span> Horario por confirmar</li>
+            <li><span>21 de marzo</span> Horario por confirmar</li>
           </ul>
         </section>
         <nav class="footer-col" aria-labelledby="footer-mapa">

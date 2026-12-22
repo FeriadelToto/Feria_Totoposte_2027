@@ -9,18 +9,60 @@ function show(el, text, kind) {
   el.textContent = text;
 }
 
-function fecha(value) {
-  if (!value) return "[FECHA]";
-  const parts = String(value).slice(0, 10).split("-");
-  if (parts.length !== 3) return value;
-  const months = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-  const month = months[Number(parts[1]) - 1] || parts[1];
-  return `${Number(parts[2])} ${month} ${parts[0]}`;
+function partesFecha(value) {
+  const parts = String(value || "").slice(0, 10).split("-");
+  if (parts.length !== 3) return null;
+  return { year: parts[0], month: Number(parts[1]), day: Number(parts[2]) };
 }
 
-document.querySelector(".menu-btn").addEventListener("click", () => {
-  document.querySelector(".nav-links").classList.toggle("open");
-});
+function fecha(value) {
+  if (!value) return "[FECHA]";
+  const parts = partesFecha(value);
+  if (!parts) return value;
+  const months = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const month = months[parts.month - 1] || parts.month;
+  return `${parts.day} ${month} ${parts.year}`;
+}
+
+function fechaLarga(value) {
+  const parts = partesFecha(value);
+  if (!parts) return "";
+  const months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  return `${parts.day} de ${months[parts.month - 1]} de ${parts.year}`;
+}
+
+function fechaCorta(value) {
+  const parts = partesFecha(value);
+  if (!parts) return "";
+  const months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  return `${parts.day} de ${months[parts.month - 1]}`;
+}
+
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.querySelector(".nav-links");
+
+function setMenu(open) {
+  if (!menuBtn || !navLinks) return;
+  navLinks.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  menuBtn.textContent = open ? "×" : "☰";
+}
+
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener("click", () => {
+    setMenu(!navLinks.classList.contains("open"));
+  });
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenu(false));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1219) setMenu(false);
+  });
+}
 
 const siteNav = document.getElementById("site-nav");
 if (siteNav) {
@@ -110,17 +152,34 @@ async function loadEdition() {
 }
 
 function renderDays(rows) {
+  const fechas = [];
   for (let numero = 1; numero <= 3; numero += 1) {
     const panel = document.getElementById(`dias-panel-${numero}`);
     if (!panel) continue;
     const day = rows.find((item) => item.numero === numero);
     const title = panel.querySelector("[data-dia-titulo]");
     const resumen = panel.querySelector("[data-dia-resumen]");
+    const fechaEl = panel.querySelector(".dias-fecha");
     if (title) title.textContent = day?.titulo || `Día ${numero}`;
+    if (fechaEl && day?.fecha) fechaEl.textContent = fechaLarga(day.fecha);
+    if (day?.fecha) fechas[numero - 1] = day.fecha;
     if (resumen) {
       const texto = day?.resumen && String(day.resumen).trim();
       resumen.textContent = texto || "Contenido próximamente.";
     }
+  }
+
+  if (fechas.filter(Boolean).length === 3) {
+    const lead = document.querySelector("#dias .section-lead");
+    const inicio = partesFecha(fechas[0]);
+    const fin = partesFecha(fechas[2]);
+    if (lead && inicio && fin && inicio.month === fin.month && inicio.year === fin.year) {
+      const months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      lead.textContent = `${inicio.day}, ${partesFecha(fechas[1]).day} y ${fin.day} de ${months[inicio.month - 1]} de ${inicio.year}. Elige un día para ver su resumen y su galería.`;
+    }
+    document.querySelectorAll(".footer-hours li span").forEach((span, index) => {
+      if (fechas[index]) span.textContent = fechaCorta(fechas[index]);
+    });
   }
 }
 
@@ -132,6 +191,23 @@ async function loadDays(editionId) {
     .order("numero");
 
   renderDays(error ? [] : data);
+}
+
+function esModalidadOtro() {
+  const select = $("categoria");
+  const option = select?.selectedOptions?.[0];
+  return Boolean(option && /^otros\b/i.test(option.textContent.trim()));
+}
+
+function syncOtroCampo() {
+  const campo = $("otro-modalidad");
+  const input = campo?.querySelector("input");
+  if (!campo || !input) return;
+  const activo = esModalidadOtro();
+  campo.hidden = !activo;
+  input.required = activo;
+  input.minLength = activo ? 3 : 0;
+  if (!activo) input.value = "";
 }
 
 async function loadCategories() {
@@ -159,7 +235,10 @@ async function loadCategories() {
     option.textContent = item.nombre;
     select.appendChild(option);
   });
+  syncOtroCampo();
 }
+
+$("categoria")?.addEventListener("change", syncOtroCampo);
 
 const WHATSAPP_PLACEHOLDER = "5210000000000";
 let enviandoRegistro = false;
@@ -217,14 +296,22 @@ $("pre-form").addEventListener("submit", async (event) => {
   button.disabled = true;
   status.hidden = true;
 
+  if (esModalidadOtro() && form.otro.value.trim().length < 3) {
+    show(status, "Escribe cuál es tu modalidad.", "err");
+    form.otro.focus();
+    enviandoRegistro = false;
+    button.disabled = !convocatoriaActiva();
+    return;
+  }
+
   const payload = {
     p_nombre: form.nombre.value,
     p_negocio: form.negocio.value,
     p_telefono: form.telefono.value,
     p_redes_sociales: form.redes.value,
-    p_usuario: form.usuario.value,
     p_categoria_id: form.categoria.value,
-    p_acepto_privacidad: form.privacidad.checked
+    p_acepto_privacidad: form.privacidad.checked,
+    p_observaciones: esModalidadOtro() ? form.otro.value.trim() : null
   };
 
   try {

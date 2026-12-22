@@ -9,7 +9,7 @@ const ESTADOS = [
   { id: "rechazada", label: "Rechazada" }
 ];
 
-const FICHA_CAMPOS = "application_id, folio, nombre, negocio, telefono, usuario, redes_sociales, categoria_nombre, estado, fecha_solicitud";
+const FICHA_CAMPOS = "application_id, folio, nombre, negocio, telefono, redes_sociales, categoria_nombre, observaciones, estado, fecha_solicitud";
 
 let filtro = "todos";
 let filtroCategoria = "todas";
@@ -43,7 +43,7 @@ async function loadSolicitudes() {
   if (!data.length) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 6;
+    cell.colSpan = 5;
     cell.textContent = "No hay solicitudes con este filtro.";
     row.appendChild(cell);
     body.appendChild(row);
@@ -57,7 +57,6 @@ async function loadSolicitudes() {
       item.folio,
       item.nombre,
       item.negocio,
-      item.usuario,
       item.telefono
     ].forEach((value) => {
       const cell = document.createElement("td");
@@ -90,9 +89,9 @@ function openFicha(id) {
   [
     ["Negocio", item.negocio],
     ["Teléfono", item.telefono],
-    ["Usuario", item.usuario || "—"],
     ["Instagram o redes", item.redes_sociales || "—"],
-    ["Modalidad", item.categoria_nombre || "—"]
+    ["Modalidad", item.categoria_nombre || "—"],
+    ...(item.observaciones ? [["Cuál modalidad", item.observaciones]] : [])
   ].forEach(([label, value]) => {
     const term = document.createElement("dt");
     term.textContent = label;
@@ -103,11 +102,11 @@ function openFicha(id) {
 }
 
 function exportarCsv() {
-  const headers = ["folio", "nombre", "telefono", "negocio", "usuario", "redes", "estado"];
+  const headers = ["folio", "nombre", "telefono", "negocio", "redes", "modalidad", "cual_modalidad", "estado"];
   const lines = [headers.join(",")];
   solicitudes.forEach((item) => {
     const cells = [
-      item.folio, item.nombre, item.telefono, item.negocio, item.usuario, item.redes_sociales, item.estado
+      item.folio, item.nombre, item.telefono, item.negocio, item.redes_sociales, item.categoria_nombre, item.observaciones, item.estado
     ].map((value) => `"${String(value ?? "").replaceAll('"', '""')}"`);
     lines.push(cells.join(","));
   });
