@@ -10,12 +10,13 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
   <header class="nav" id="site-nav">
     <a class="brand" href="#inicio" aria-label="Festival del Totoposte y el Elote">
       <img src="img/logo-horizontal.png" alt="2.° Festival del Totoposte y el Elote del municipio de Macuspana">
     </a>
     <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Principal">
       <a href="#que-es">Qué es</a>
       <a href="#inauguracion">Inauguración</a>
       <a href="#esencia">Esencia</a>
@@ -30,11 +31,11 @@
     <span class="nav-balance" aria-hidden="true">Quiero ser expositor</span>
   </header>
 
-  <main id="inicio">
+  <main id="inicio" tabindex="-1">
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="img/banner-horizontal.jpg">
-          <source src="img/invitacion-festival-v2.mp4" type="video/mp4">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="img/hero-totoposte-2027.jpg" disablepictureinpicture>
+          <source src="img/hero-totoposte-2027.mp4" type="video/mp4">
         </video>
         <div class="hero-scrim"></div>
       </div>
@@ -389,10 +390,10 @@
               <input name="telefono" type="tel" required inputmode="tel" placeholder="10 dígitos">
             </label>
             <label>Nombre del negocio
-              <input name="negocio" required minlength="2">
+              <input name="negocio" required minlength="2" autocomplete="organization">
             </label>
             <label>Usuario
-              <input name="usuario" required minlength="2" maxlength="80" placeholder="@usuario">
+              <input name="usuario" required minlength="2" maxlength="80" placeholder="@usuario" autocomplete="username">
             </label>
             <label>Instagram o redes sociales
               <input name="redes" required placeholder="@instagram">
@@ -407,7 +408,7 @@
               <span>Acepto que mis datos se usen solo para el registro del festival.</span>
             </label>
             <button class="btn btn-registro" type="submit" disabled>Enviar pre-registro</button>
-            <p id="form-status" hidden></p>
+            <p id="form-status" role="status" hidden></p>
           </form>
           <div id="comprobante" hidden>
             <p class="eyebrow">Solicitud recibida</p>
@@ -415,7 +416,8 @@
             <p>Edición: <strong id="comprobante-edicion"></strong></p>
             <p>Estado: <strong id="comprobante-estado"></strong></p>
             <p>Fecha: <span id="comprobante-fecha"></span></p>
-            <a id="whatsapp-registro" class="btn" href="#" target="_blank" rel="noopener">Avisar por WhatsApp</a>
+            <a id="whatsapp-registro" class="btn" href="#" target="_blank" rel="noopener" hidden>Avisar por WhatsApp</a>
+            <p id="whatsapp-pendiente" class="notice" hidden>Guarda tu folio. El WhatsApp oficial del comité se publicará cuando esté confirmado.</p>
           </div>
         </div>
       </div>
@@ -507,6 +509,7 @@
               <span style="--x:67%; --y:58%; --d:.5s"></span>
             </div>
           </div>
+          <button class="poster-motion" id="poster-motion" type="button">Pausar animación</button>
         </figure>
       </div>
     </section>

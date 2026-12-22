@@ -64,14 +64,32 @@ function setConvocatoria(activa) {
   }
 }
 
+function avisoServicio(texto) {
+  setConvocatoria(false);
+  const aviso = $("aviso-convocatoria");
+  const estado = $("estatus-convocatoria-texto");
+  if (aviso) {
+    aviso.hidden = false;
+    aviso.textContent = texto;
+  }
+  if (estado) estado.textContent = texto;
+  show($("form-status"), texto, "err");
+}
+
 async function loadEdition() {
-  const { data, error } = await db
-    .from("editions")
-    .select("id, nombre, anio, fecha_inicio, fecha_fin, ubicacion, estado, convocatoria_abierta, es_actual")
-    .order("anio", { ascending: false });
+  let data;
+  let error;
+  try {
+    ({ data, error } = await db
+      .from("editions")
+      .select("id, nombre, anio, fecha_inicio, fecha_fin, ubicacion, estado, convocatoria_abierta, es_actual")
+      .order("anio", { ascending: false }));
+  } catch (err) {
+    error = err;
+  }
 
   if (error) {
-    show($("edition-status"), error.message, "err");
+    avisoServicio("No se pudo conectar con el registro. Si el servicio está en pausa, hay que reanudarlo antes de abrir la convocatoria.");
     return null;
   }
 
@@ -118,14 +136,20 @@ async function loadDays(editionId) {
 
 async function loadCategories() {
   const select = $("categoria");
-  const { data, error } = await db
-    .from("categories")
-    .select("id, nombre, orden")
-    .eq("activa", true)
-    .order("orden");
+  let data;
+  let error;
+  try {
+    ({ data, error } = await db
+      .from("categories")
+      .select("id, nombre, orden")
+      .eq("activa", true)
+      .order("orden"));
+  } catch (err) {
+    error = err;
+  }
 
   if (error) {
-    show($("form-status"), error.message, "err");
+    show($("form-status"), "No se pudieron cargar las modalidades. Revisa la conexión e inténtalo de nuevo.", "err");
     return;
   }
 
@@ -137,11 +161,59 @@ async function loadCategories() {
   });
 }
 
+const WHATSAPP_PLACEHOLDER = "5210000000000";
+let enviandoRegistro = false;
+
+function soloDigitos(value) {
+  return String(value || "").replace(/\D/g, "");
+}
+
+function whatsappOficial() {
+  const desdeContenido = soloDigitos(window.FTE_WHATSAPP);
+  const desdeConfig = soloDigitos(window.FTE_CONFIG?.whatsapp);
+  const numero = desdeContenido || desdeConfig;
+  if (numero.length < 10 || numero === WHATSAPP_PLACEHOLDER || /^0+$/.test(numero)) return "";
+  return numero;
+}
+
+function syncWhatsappComprobante() {
+  const enlace = $("whatsapp-registro");
+  const aviso = $("whatsapp-pendiente");
+  if (!enlace || !aviso) return;
+  const numero = whatsappOficial();
+  if (!numero) {
+    enlace.hidden = true;
+    enlace.removeAttribute("href");
+    aviso.hidden = false;
+    return;
+  }
+  const texto = "Hola, ya me registré. Danos por favor tus datos y nosotros te metemos al grupo, o te damos más informes.";
+  enlace.hidden = false;
+  enlace.href = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+  aviso.hidden = true;
+}
+
+function mensajeRegistro(error) {
+  const raw = String(error?.message || error || "");
+  if (/failed to fetch|networkerror|load failed|fetch/i.test(raw)) {
+    return "No se pudo conectar con el registro. Revisa tu internet e inténtalo de nuevo.";
+  }
+  const limpio = raw.replace(/^[A-Z0-9_]+:\s*/, "").trim();
+  return limpio || "No se pudo enviar el pre-registro. Inténtalo de nuevo.";
+}
+
+function convocatoriaActiva() {
+  return $("pre-registro")?.classList.contains("convocatoria-activa") === true;
+}
+
 $("pre-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (enviandoRegistro) return;
+
   const form = event.currentTarget;
   const status = $("form-status");
   const button = form.querySelector("button[type=submit]");
+  enviandoRegistro = true;
   button.disabled = true;
   status.hidden = true;
 
@@ -155,46 +227,35 @@ $("pre-form").addEventListener("submit", async (event) => {
     p_acepto_privacidad: form.privacidad.checked
   };
 
-  const modality =
-    form.categoria.selectedOptions[0]?.textContent?.trim() || form.categoria.value;
+  try {
+    const { data, error } = await db.rpc("submit_exhibitor_application", payload);
+    if (error) throw error;
+    if (!data?.folio) throw new Error("No se recibió el folio. Inténtalo de nuevo.");
 
-  const { data, error } = await db.rpc("submit_exhibitor_application", payload);
-  const { error: usersError } = await db.from("users").insert({
-    name: form.nombre.value.trim(),
-    phone: form.telefono.value.trim(),
-    business: form.negocio.value.trim(),
-    username: form.usuario.value.trim(),
-    social_networks: form.redes.value.trim(),
-    modality,
-    privacy_accepted: form.privacidad.checked
-  });
-  button.disabled = false;
-
-  if (error) {
-    show(status, error.message, "err");
-    return;
+    form.hidden = true;
+    $("comprobante").hidden = false;
+    $("folio").textContent = data.folio;
+    $("comprobante-edicion").textContent = data.edicion;
+    $("comprobante-estado").textContent = data.estado;
+    $("comprobante-fecha").textContent = new Date(data.fecha_solicitud).toLocaleString("es-MX");
+    syncWhatsappComprobante();
+  } catch (error) {
+    show(status, mensajeRegistro(error), "err");
+  } finally {
+    enviandoRegistro = false;
+    button.disabled = !convocatoriaActiva();
   }
-
-  if (usersError) {
-    show(status, usersError.message, "err");
-    return;
-  }
-
-  form.hidden = true;
-  $("comprobante").hidden = false;
-  $("folio").textContent = data.folio;
-  $("comprobante-edicion").textContent = data.edicion;
-  $("comprobante-estado").textContent = data.estado;
-  $("comprobante-fecha").textContent = new Date(data.fecha_solicitud).toLocaleString("es-MX");
-  const aviso = "Hola, ya me registré. Danos por favor tus datos y nosotros te metemos al grupo, o te damos más informes.";
-  const numero = String(window.FTE_WHATSAPP || window.FTE_CONFIG.whatsapp || "").replace(/\D/g, "");
-  $("whatsapp-registro").href = `https://wa.me/${numero}?text=${encodeURIComponent(aviso)}`;
 });
 
 async function loadWhatsapp() {
-  const { data } = await db.from("site_content").select("contenido").eq("clave", "contacto_telefono").maybeSingle();
-  const digits = String(data?.contenido || "").replace(/\D/g, "");
-  if (digits.length >= 10) window.FTE_WHATSAPP = digits;
+  try {
+    const { data } = await db.from("site_content").select("contenido").eq("clave", "contacto_telefono").maybeSingle();
+    const digits = soloDigitos(data?.contenido);
+    if (digits.length >= 10 && digits !== WHATSAPP_PLACEHOLDER) window.FTE_WHATSAPP = digits;
+  } catch (error) {
+    window.FTE_WHATSAPP = "";
+  }
+  syncWhatsappComprobante();
 }
 
 (function setupInauguracionVideo() {
@@ -291,12 +352,53 @@ async function loadWhatsapp() {
 
 (function setupFechasPoster() {
   const poster = document.getElementById("fechas-poster");
-  if (!poster || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const pauseBtn = document.getElementById("poster-motion");
+  if (!poster) return;
+
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let paused = false;
+  let visible = false;
+  let watching = false;
+
+  const sync = () => {
+    const reduce = motionQuery.matches;
+    poster.classList.toggle("is-live", !reduce && visible && !paused);
+    poster.classList.toggle("is-paused", !reduce && paused);
+    if (!pauseBtn) return;
+    pauseBtn.hidden = reduce;
+    if (!reduce) pauseBtn.textContent = paused ? "Reanudar animación" : "Pausar animación";
+  };
 
   const observer = new IntersectionObserver((entries) => {
-    poster.classList.toggle("is-live", entries[0].isIntersecting);
+    visible = Boolean(entries[0]?.isIntersecting);
+    sync();
   }, { threshold: 0.25 });
-  observer.observe(poster);
+
+  const watch = () => {
+    if (motionQuery.matches) {
+      paused = false;
+      visible = false;
+      if (watching) observer.disconnect();
+      watching = false;
+      poster.classList.remove("is-live", "is-paused");
+      sync();
+      return;
+    }
+    if (!watching) {
+      watching = true;
+      observer.observe(poster);
+    }
+    sync();
+  };
+
+  pauseBtn?.addEventListener("click", () => {
+    if (motionQuery.matches) return;
+    paused = !paused;
+    sync();
+  });
+
+  motionQuery.addEventListener("change", watch);
+  watch();
 })();
 
 loadEdition();

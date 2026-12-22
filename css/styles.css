@@ -13,18 +13,49 @@
   --cream: #f7f4ee;
   --radius: 1rem;
   --nav: 72px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 180ms;
   font-family: Lato, system-ui, sans-serif;
   color: var(--ink);
   background: var(--bone);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body { margin: 0; line-height: 1.55; }
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  z-index: 40;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--coffee);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid var(--coffee);
+  outline-offset: 3px;
+}
+:focus-visible {
+  outline: 2px solid var(--coffee);
+  outline-offset: 3px;
+}
+.dark :focus-visible,
+.hero :focus-visible,
+footer :focus-visible {
+  outline-color: var(--gold);
+}
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; }
-p { margin: 0 0 14px; }
+p { margin: 0 0 14px; text-wrap: pretty; }
 .body { color: var(--ink); }
 
 .nav {
@@ -172,9 +203,9 @@ p { margin: 0 0 14px; }
 
 
 .hero {
-  min-height: 100dvh;
-  padding: 0;
-  background: #1a2e1c;
+  min-height: 0;
+  padding: var(--nav) 0 0;
+  background: #102616;
   color: var(--coffee);
   display: block;
   text-align: center;
@@ -182,18 +213,20 @@ p { margin: 0 0 14px; }
   overflow: hidden;
 }
 .hero-media {
-  position: absolute;
-  inset: 0;
+  position: relative;
   z-index: 0;
+  width: 100%;
+  aspect-ratio: 2196 / 940;
   pointer-events: none;
   overflow: hidden;
+  background: #8ec4ea url("../img/hero-totoposte-2027.jpg") center / 100% 100% no-repeat;
 }
 .hero-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: cover;
   object-position: center center;
   display: block;
 }
@@ -207,7 +240,7 @@ p { margin: 0 0 14px; }
 .hero-stage {
   position: absolute;
   left: 50%;
-  bottom: clamp(16px, 3.5vh, 36px);
+  bottom: clamp(12px, 2.4vw, 28px);
   transform: translateX(-50%);
   z-index: 2;
   width: min(1100px, calc(100% - 48px));
@@ -988,17 +1021,19 @@ p { margin: 0 0 14px; }
 }
 #participantes .grid-4 .card,
 #dias-feria .card {
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
-#participantes .grid-4 .card:hover,
-#dias-feria .card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 22px 44px rgba(79, 22, 13, 0.12);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #participantes .grid-4 .card:hover,
+  #dias-feria .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 44px rgba(79, 22, 13, 0.12);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-video { display: none; }
   .hero-scrim {
-    background: linear-gradient(180deg, #ffffff 0%, #fcfaf6 48%, #f6f1e8 100%);
+    background: linear-gradient(180deg, rgba(255, 252, 246, 0.08) 0%, rgba(255, 250, 240, 0.02) 46%, rgba(246, 241, 232, 0.42) 100%);
   }
   .hero-actions .btn,
   .hero-actions .btn::before {
@@ -1454,6 +1489,7 @@ section { padding: 96px 24px; }
   background: transparent;
   color: rgba(255, 255, 255, 0.58);
   cursor: pointer;
+  transition: color var(--dur) var(--ease);
 }
 .dias-tab:hover,
 .dias-tab[aria-selected="true"] { color: #efac15; }
@@ -1484,7 +1520,8 @@ section { padding: 96px 24px; }
   border-radius: 999px;
   background: #efac15;
   transform: scaleX(0);
-  transition: transform 280ms ease;
+  transform-origin: center;
+  transition: transform var(--dur) var(--ease);
 }
 .dias-tab[aria-selected="true"] .dias-tab-mark { transform: scaleX(1); }
 .dias-tab-rule {
@@ -1571,10 +1608,31 @@ section { padding: 96px 24px; }
   content: none;
   display: none;
 }
+@media (max-width: 1279px) {
+  .hero-stage {
+    position: static;
+    transform: none;
+    width: 100%;
+    padding: 18px 20px 24px;
+    background: var(--bone);
+  }
+}
 @media (max-width: 700px) {
   .dias-lineart-light { opacity: 0.28; }
+  .hero-scrim { display: none; }
+  .hero-stage {
+    padding: 16px 16px 22px;
+  }
+  .hero-actions {
+    width: min(320px, 100%);
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dias-tab,
   .dias-tab-mark { transition: none; }
 }
 #asistencia .section-head h2 { max-width: none; }
@@ -1887,6 +1945,31 @@ section { padding: 96px 24px; }
   animation: poster-sparkle 2.6s ease-in-out infinite;
   animation-delay: var(--d);
 }
+#fechas .fechas-poster.is-paused .poster-steam i,
+#fechas .fechas-poster.is-paused .poster-heat,
+#fechas .fechas-poster.is-paused .poster-wheel-spin,
+#fechas .fechas-poster.is-paused .poster-wheel-spin span,
+#fechas .fechas-poster.is-paused .poster-sparkles span {
+  animation-play-state: paused;
+}
+.poster-motion {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 1px solid rgba(239, 172, 21, 0.55);
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.poster-motion[hidden] { display: none; }
+.poster-motion:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
 @keyframes poster-steam-rise {
   0% { opacity: 0; transform: translateY(18%) scaleX(0.7); }
   28% { opacity: 0.72; }
@@ -1922,7 +2005,7 @@ section { padding: 96px 24px; }
   width: max-content;
   max-width: 100%;
   white-space: nowrap;
-  color: #efac15;
+  color: var(--gold-deep);
   font-size: clamp(22px, 4.6vw, 52px);
   letter-spacing: -0.02em;
 }
@@ -1955,11 +2038,14 @@ input, select, textarea {
   border-radius: 14px;
   padding: 13px 14px;
   color: var(--ink);
+  font-size: 16px;
 }
 input:focus, select:focus, textarea:focus {
-  outline: 2px solid rgba(239, 172, 21, 0.55);
-  outline-offset: 1px;
   border-color: var(--gold);
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--coffee);
+  outline-offset: 2px;
 }
 textarea { min-height: 110px; resize: vertical; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -2110,7 +2196,7 @@ textarea { min-height: 110px; resize: vertical; }
   margin: 0 0 8px;
   font-size: clamp(11px, 1.1vw, 12px);
   font-weight: 600;
-  color: rgba(24, 61, 32, 0.62);
+  color: var(--green-dark);
   letter-spacing: 0.02em;
 }
 .respaldo-logos {
@@ -2463,5 +2549,18 @@ th { font-family: Lato, sans-serif; font-size: 12px; letter-spacing: 0.04em; tex
     font-size: 13px;
     line-height: 1.3;
     letter-spacing: 0.12em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-motion { display: none; }
+  #fechas .estatus-convocatoria .btn-registro,
+  #fechas .estatus-convocatoria .btn-registro::before,
+  #fechas .fechas-poster.is-live .poster-steam i,
+  #fechas .fechas-poster.is-live .poster-heat,
+  #fechas .fechas-poster.is-live .poster-wheel-spin,
+  #fechas .fechas-poster.is-live .poster-wheel-spin span,
+  #fechas .fechas-poster.is-live .poster-sparkles span {
+    animation: none;
   }
 }

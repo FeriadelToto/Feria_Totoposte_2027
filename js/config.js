@@ -1,7 +1,8 @@
 window.FTE_CONFIG = {
   url: "https://kjeocumzozcjohujulhh.supabase.co",
   key: "sb_publishable_nHmu_8vXY9cSPCo7kZQZdQ_54M_MWV-",
-  // PROVISIONAL. Reemplazar 5210000000000 por el WhatsApp oficial del comité.
-  // Hasta entonces, "Avisar por WhatsApp" no abre el chat correcto.
+  // PROVISIONAL. Mientras no haya un número oficial confirmado, deja este valor
+  // o vacíalo. El sitio oculta "Avisar por WhatsApp" si el número es este
+  // marcador, 5210000000000, o si contacto_telefono en site_content está vacío.
   whatsapp: "5210000000000"
 };
