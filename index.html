@@ -384,16 +384,16 @@
         <div class="card pre-registro-card">
           <form id="pre-form" class="form">
             <label>Nombre completo
-              <input name="nombre" required minlength="3" autocomplete="name">
+              <input name="nombre" required minlength="3" maxlength="120" autocomplete="name">
             </label>
             <label>Teléfono
-              <input name="telefono" type="tel" required inputmode="tel" placeholder="10 dígitos">
+              <input name="telefono" type="tel" required inputmode="numeric" maxlength="15" placeholder="10 dígitos" autocomplete="tel">
             </label>
             <label>Nombre del negocio
-              <input name="negocio" required minlength="2" autocomplete="organization">
+              <input name="negocio" required minlength="2" maxlength="120" autocomplete="organization">
             </label>
             <label>Instagram o redes sociales
-              <input name="redes" required placeholder="@instagram">
+              <input name="redes" required minlength="2" maxlength="100" placeholder="@instagram">
             </label>
             <label>Modalidad
               <select name="categoria" id="categoria" required>
@@ -407,6 +407,7 @@
               <input name="privacidad" type="checkbox" required>
               <span>Acepto que mis datos se usen solo para el registro del festival.</span>
             </label>
+            <div id="turnstile" class="turnstile-box"></div>
             <button class="btn btn-registro" type="submit" disabled>Enviar pre-registro</button>
             <p id="form-status" role="status" hidden></p>
           </form>
@@ -673,6 +674,7 @@
     </div>
   </footer>
 
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
   <script src="js/site.js"></script>

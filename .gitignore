@@ -2,3 +2,6 @@
 .cursor/
 img/hero-fondo.mp4
 img/invitacion-festival.mp4
+supabase/functions/.env
+.env
+.env.local
