@@ -675,19 +675,9 @@
   </footer>
 
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
   <script src="js/config.js"></script>
   <script src="js/site.js"></script>
-  <script>
-    const inicio = document.getElementById("fecha-inicio");
-    const fin = document.getElementById("fecha-fin");
-    const syncMirror = () => {
-      document.getElementById("fecha-inicio-2").textContent = inicio.textContent;
-      document.getElementById("fecha-fin-2").textContent = fin.textContent;
-    };
-    syncMirror();
-    const mirror = new MutationObserver(syncMirror);
-    [inicio, fin].forEach((node) => mirror.observe(node, { childList: true, characterData: true, subtree: true }));
-  </script>
+  <script src="js/fechas-espejo.js"></script>
 </body>
 </html>
