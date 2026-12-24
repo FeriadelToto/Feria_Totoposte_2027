@@ -7,5 +7,5 @@ window.FTE_CONFIG = {
   whatsapp: "5210000000000",
   // Sitekey pública de Cloudflare Turnstile. Sustituye el marcador cuando
   // crees el widget. El secreto va solo en Supabase, nunca aquí.
-  turnstileSiteKey: "PENDIENTE_SITEKEY_TURNSTILE"
+  turnstileSiteKey: "0x4AAAAAAG_KlzKWocwAvboX"
 };
