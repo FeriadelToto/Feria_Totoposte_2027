@@ -101,13 +101,19 @@ function openFicha(id) {
   });
 }
 
+function celdaCsv(value) {
+  let text = String(value ?? "");
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return `"${text.replaceAll('"', '""')}"`;
+}
+
 function exportarCsv() {
   const headers = ["folio", "nombre", "telefono", "negocio", "redes", "modalidad", "cual_modalidad", "estado"];
   const lines = [headers.join(",")];
   solicitudes.forEach((item) => {
     const cells = [
       item.folio, item.nombre, item.telefono, item.negocio, item.redes_sociales, item.categoria_nombre, item.observaciones, item.estado
-    ].map((value) => `"${String(value ?? "").replaceAll('"', '""')}"`);
+    ].map(celdaCsv);
     lines.push(cells.join(","));
   });
   const file = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
