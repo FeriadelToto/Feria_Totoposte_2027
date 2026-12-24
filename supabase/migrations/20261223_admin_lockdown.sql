@@ -166,6 +166,8 @@ revoke insert, update, delete, truncate, references, trigger
   on table public.admin_users from authenticated;
 grant select on table public.admin_users to authenticated;
 
+-- TRUNCATE no pasa por RLS. Un usuario con sesión, aunque no sea admin,
+-- no debe poder vaciar estas tablas. El panel solo hace SELECT y UPDATE.
 revoke insert, update, delete, truncate, references, trigger
   on table public.editions from anon;
 revoke insert, update, delete, truncate, references, trigger
@@ -174,8 +176,19 @@ revoke insert, update, delete, truncate, references, trigger
   on table public.categories from anon;
 revoke insert, update, delete, truncate, references, trigger
   on table public.site_content from anon;
+revoke insert, update, delete, truncate, references, trigger
+  on table public.gallery_media from anon;
+
+revoke truncate, references, trigger on table public.editions from authenticated;
+revoke truncate, references, trigger on table public.edition_days from authenticated;
+revoke truncate, references, trigger on table public.categories from authenticated;
+revoke truncate, references, trigger on table public.site_content from authenticated;
+revoke truncate, references, trigger on table public.gallery_media from authenticated;
 
 grant select on table public.editions to anon, authenticated;
 grant select on table public.edition_days to anon, authenticated;
 grant select on table public.categories to anon, authenticated;
 grant select on table public.site_content to anon, authenticated;
+grant select on table public.gallery_media to anon, authenticated;
+grant update on table public.editions to authenticated;
+grant update on table public.edition_days to authenticated;
