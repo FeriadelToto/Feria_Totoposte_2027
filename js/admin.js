@@ -203,23 +203,54 @@ async function loadDays(editionId) {
   });
 }
 
+const loginStatus = document.getElementById("login-status");
+
+async function usuarioEsAdmin() {
+  const { data, error } = await db.rpc("is_admin");
+  return !error && data === true;
+}
+
+async function cerrarSesion() {
+  await db.auth.signOut();
+}
+
+async function rechazarAcceso() {
+  await cerrarSesion();
+  document.getElementById("panel").hidden = true;
+  document.getElementById("login").hidden = false;
+  show(loginStatus, "Acceso no autorizado", "err");
+}
+
+async function entrarSiEsAdmin() {
+  if (!(await usuarioEsAdmin())) {
+    await rechazarAcceso();
+    return false;
+  }
+  openPanel();
+  return true;
+}
+
 document.getElementById("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
+  const button = form.querySelector("button[type=submit]");
+  button.disabled = true;
+  loginStatus.hidden = true;
   const { error } = await db.auth.signInWithPassword({
     email: form.correo.value,
     password: form.password.value
   });
-  const status = document.getElementById("login-status");
   if (error) {
-    show(status, error.message, "err");
+    show(loginStatus, "No se pudo entrar. Revisa el correo y la contraseña.", "err");
+    button.disabled = false;
     return;
   }
-  openPanel();
+  const entro = await entrarSiEsAdmin();
+  if (!entro) button.disabled = false;
 });
 
 document.getElementById("salir").addEventListener("click", async () => {
-  await db.auth.signOut();
+  await cerrarSesion();
   location.reload();
 });
 
@@ -292,7 +323,7 @@ document.querySelectorAll(".side-nav button").forEach((button) => {
   button.addEventListener("click", () => showView(button.dataset.view));
 });
 
-db.auth.getSession().then(({ data }) => {
+db.auth.getSession().then(async ({ data }) => {
   if (!data.session) return;
-  openPanel();
+  await entrarSiEsAdmin();
 });

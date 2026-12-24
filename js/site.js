@@ -285,6 +285,37 @@ function convocatoriaActiva() {
   return $("pre-registro")?.classList.contains("convocatoria-activa") === true;
 }
 
+let turnstileWidget = null;
+
+function sitekeyTurnstile() {
+  const key = String(window.FTE_CONFIG?.turnstileSiteKey || "").trim();
+  if (!key || key === "PENDIENTE_SITEKEY_TURNSTILE") return "";
+  return key;
+}
+
+function renderTurnstile() {
+  const box = $("turnstile");
+  const key = sitekeyTurnstile();
+  if (!box || !key || !window.turnstile || turnstileWidget !== null) return;
+  turnstileWidget = window.turnstile.render(box, { sitekey: key, theme: "light" });
+}
+
+function tokenTurnstile() {
+  if (turnstileWidget === null || !window.turnstile) return "";
+  return String(window.turnstile.getResponse(turnstileWidget) || "");
+}
+
+function reiniciarTurnstile() {
+  if (turnstileWidget !== null && window.turnstile) window.turnstile.reset(turnstileWidget);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", renderTurnstile);
+} else {
+  renderTurnstile();
+}
+window.addEventListener("load", renderTurnstile);
+
 $("pre-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (enviandoRegistro) return;
@@ -296,6 +327,15 @@ $("pre-form").addEventListener("submit", async (event) => {
   button.disabled = true;
   status.hidden = true;
 
+  const telefono = soloDigitos(form.telefono.value);
+  if (telefono.length !== 10) {
+    show(status, "El teléfono debe tener exactamente 10 dígitos.", "err");
+    form.telefono.focus();
+    enviandoRegistro = false;
+    button.disabled = !convocatoriaActiva();
+    return;
+  }
+
   if (esModalidadOtro() && form.otro.value.trim().length < 3) {
     show(status, "Escribe cuál es tu modalidad.", "err");
     form.otro.focus();
@@ -304,19 +344,44 @@ $("pre-form").addEventListener("submit", async (event) => {
     return;
   }
 
+  if (!sitekeyTurnstile()) {
+    show(status, "El captcha todavía no está configurado.", "err");
+    enviandoRegistro = false;
+    button.disabled = !convocatoriaActiva();
+    return;
+  }
+
+  const token = tokenTurnstile();
+  if (!token) {
+    show(status, "Confirma que no eres un robot.", "err");
+    enviandoRegistro = false;
+    button.disabled = !convocatoriaActiva();
+    return;
+  }
+
   const payload = {
     p_nombre: form.nombre.value,
     p_negocio: form.negocio.value,
-    p_telefono: form.telefono.value,
+    p_telefono: telefono,
     p_redes_sociales: form.redes.value,
     p_categoria_id: form.categoria.value,
     p_acepto_privacidad: form.privacidad.checked,
-    p_observaciones: esModalidadOtro() ? form.otro.value.trim() : null
+    p_observaciones: esModalidadOtro() ? form.otro.value.trim() : null,
+    turnstile_token: token
   };
 
   try {
-    const { data, error } = await db.rpc("submit_exhibitor_application", payload);
-    if (error) throw error;
+    const response = await fetch(`${window.FTE_CONFIG.url}/functions/v1/submit-application`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: window.FTE_CONFIG.key,
+        Authorization: `Bearer ${window.FTE_CONFIG.key}`
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok) throw new Error(data?.error || "No se pudo enviar el pre-registro. Inténtalo de nuevo.");
     if (!data?.folio) throw new Error("No se recibió el folio. Inténtalo de nuevo.");
 
     form.hidden = true;
@@ -327,6 +392,7 @@ $("pre-form").addEventListener("submit", async (event) => {
     $("comprobante-fecha").textContent = new Date(data.fecha_solicitud).toLocaleString("es-MX");
     syncWhatsappComprobante();
   } catch (error) {
+    reiniciarTurnstile();
     show(status, mensajeRegistro(error), "err");
   } finally {
     enviandoRegistro = false;
