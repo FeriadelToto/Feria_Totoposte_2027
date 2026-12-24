@@ -2465,6 +2465,24 @@ th { font-family: Lato, sans-serif; font-size: 12px; letter-spacing: 0.04em; tex
   .footer-columns {
     grid-template-columns: 1fr;
     gap: 28px;
+    justify-items: center;
+  }
+  .footer-brand,
+  .footer-col {
+    width: 100%;
+    text-align: center;
+  }
+  .footer-brand::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .footer-col,
+  nav.footer-col {
+    justify-items: center;
+  }
+  .footer-col a {
+    margin-left: auto;
+    margin-right: auto;
   }
   .footer-col h2 {
     width: auto;
